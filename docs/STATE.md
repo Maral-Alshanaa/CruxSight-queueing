@@ -10,10 +10,12 @@ Done:
 - P0 Step 1 (source check on the meaning of the latency column): done. Findings are not
   in the repository yet; they will be written to docs/p0_audit.md at P0 Step 7.
 - P0 Step 2 (test plan, docs/PROTOCOL.md): approved by the user 2026-12-03;
-  committed in the freeze commit "p0: freeze protocol v1".
+  committed in the freeze commit ec6bc96 "p0: freeze protocol v1".
 
-Protocol status: FROZEN at annotated tag p0-protocol-v1 (the commit SHA is recorded in a
-follow-up commit). From that tag on, only appended, tagged amendments.
+Protocol status: FROZEN at annotated tag p0-protocol-v1 (commit
+ec6bc96ab8877c46b00dacee60406477ee81226e, tag object
+a45d9da8fab61a4467a3c0750f2a4b6a666549c0, pushed 2026-12-03). From that tag on, only
+appended, tagged amendments.
 
 Open decisions:
 - Licence (undecided).
