@@ -1,9 +1,41 @@
 # STATE
 
-Date: 2026-12-02
+Date: 2026-12-03
 Phase: P0 in progress.
 
-Done: bootstrap committed (see git log for p0-bootstrap).
-Open decisions: licence; repository visibility (private for now).
-Risks: none recorded yet.
-Inputs for next step: P0 Step 1 (source check on the meaning of the latency column).
+Done:
+- Bootstrap: commit 4d17c8c, annotated tag p0-bootstrap (tag object
+  b5a20bc163c4d473c80f8f12bd3ab6e52173a12c).
+- CLAUDE.md added: commit 91d6416.
+- P0 Step 1 (source check on the meaning of the latency column): done. Findings are not
+  in the repository yet; they will be written to docs/p0_audit.md at P0 Step 7.
+- P0 Step 2 (test plan, docs/PROTOCOL.md): approved by the user 2026-12-03;
+  committed in the freeze commit "p0: freeze protocol v1".
+
+Protocol status: FROZEN at annotated tag p0-protocol-v1 (the commit SHA is recorded in a
+follow-up commit). From that tag on, only appended, tagged amendments.
+
+Open decisions:
+- Licence (undecided).
+- Repository visibility (private for now).
+
+Risks:
+- Meaning of the latency column (inclusive vs exclusive): not recorded in the repository
+  until docs/p0_audit.md exists.
+- Edge direction in <request_type>_ms_rpc_map.csv: unverified; Step 4 is blocked if not shown.
+- Too few units (>= 5 from >= 3 files per node) may make test (b) untestable
+  (STOP RULE, PROTOCOL 4.1).
+- File time resolution may not express G = 60 s (STOP and ask, PROTOCOL 1.3).
+- Fewer than 8 files (3 cpu, 3 mem, 2 net) makes all verdicts exploratory.
+- File naming convention (cpu / mem / net classification): unknown until Step 3; Step 3
+  records only its source, and the check against labels waits until calibration passes
+  (PROTOCOL 1.4, 8.1).
+- Request-rate column availability: unknown (test (d)).
+- Dataset location: not found in the repository.
+
+Inputs for next step:
+- Next: P0 Step 3: kaggle import, schema inspection under PROTOCOL 8.1, synthetic
+  generators and calibration. Generator config is committed before the 200-run
+  calibration (PROTOCOL section 8). Thresholds are used as frozen at p0-protocol-v1.
+  Until calibration passes, real data access is limited by PROTOCOL 8.1 (rpc_map files:
+  column names listed first).
