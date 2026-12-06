@@ -215,4 +215,25 @@ additional measurement that would resolve it; wait for a decision before continu
 
 ## Amendments
 
-None.
+### Amendment 1 (2026-12-06): P0 file scope
+
+- P0 scope is the full set of processed_dataset CSV files under compose/, home/ and
+  user/ (meta-data/*.csv mapping files are handled separately, section 2).
+- As of the Kaggle listing taken 2026-12-06 (results/p0_audit/file_inventory.json,
+  built from a bounded paging run truncated before raw_dataset/, boundary page 3,
+  zero-based index 163 (the 164th entry on that page) of 25 pages at page-size 200):
+  compose has 188 CSV files, home has 184, user has 184; total 556 CSV files in scope.
+  Each directory also has one rename.sh script (3 total), which is not a data file and
+  is excluded from P0 scope and from this count. No two of the 556 CSV files share a
+  byte size.
+- This retracts an earlier working assumption, stated in chat but never written into
+  this protocol, that P0 scope was 196 files including one duplicate. That assumption
+  was based on a partial, truncated listing and is not supported by the full
+  inventory. No duplicate CSV file is known to exist in the inventory taken on
+  2026-12-06. If the dataset's Kaggle version changes, this inventory must be
+  retaken and compared before being relied on again.
+- Classification for PROTOCOL section 1.4 (cpu/mem/net minimum) counts only
+  cpu_only, mem_only and net_only files. cpu_mem files and non-CSV files (rename.sh,
+  meta-data mapping files) are excluded from that count.
+- This amendment does not change any threshold, test, or decision rule in sections
+  1-9; it only fixes the file scope and corrects the retracted assumption.

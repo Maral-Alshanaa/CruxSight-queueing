@@ -34,10 +34,18 @@ Risks:
   (PROTOCOL 1.4, 8.1).
 - Request-rate column availability: unknown (test (d)).
 - Dataset location: not found in the repository.
+- 2026-12-04: Kaggle file listing did not reach a verified end (repeated page tokens,
+  more than 1800 entries seen); no inventory was accepted. Step 3c is open.
+- 2026-12-06: Correction to the above: the bounded 25-page re-run showed no repeated
+  page tokens; the crawl had simply not reached the end of a larger-than-expected
+  dataset (raw_dataset/ added thousands of entries beyond processed_dataset/). See
+  Amendment 1 for the confirmed file scope.
 
 Inputs for next step:
-- Next: P0 Step 3: kaggle import, schema inspection under PROTOCOL 8.1, synthetic
-  generators and calibration. Generator config is committed before the 200-run
-  calibration (PROTOCOL section 8). Thresholds are used as frozen at p0-protocol-v1.
-  Until calibration passes, real data access is limited by PROTOCOL 8.1 (rpc_map files:
-  column names listed first).
+- P0 scope is now confirmed (556 CSV files, compose/home/user, Amendment 1). Next is
+  Step 3d/3e: file selection for schema inspection under PROTOCOL 8.1, reading data
+  with streaming/chunked access rather than full local download, given memory
+  constraints; then synthetic calibration (section 8). Generator config is committed
+  before the 200-run calibration (PROTOCOL section 8). Thresholds are used as frozen at
+  p0-protocol-v1. Until calibration passes, real data access is limited by PROTOCOL 8.1
+  (rpc_map files: column names listed first).

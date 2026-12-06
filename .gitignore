@@ -11,3 +11,5 @@ kaggle.json
 *.ckpt
 data/
 raw/
+# temporary Kaggle listings (may contain page tokens)
+results/p0_audit/

@@ -18,3 +18,5 @@
 - 2026-12-03: Exception to the data-access rule: <request_type>_ms_rpc_map.csv may be read in full once its column names are shown to hold no latency or label columns; otherwise Step 4 is blocked.
 - 2026-12-03: Calibration pass criterion: correct-verdict rate pooled over (non-leaf node x run), >= 95% separately for known-inclusive and known-exclusive truth; leaves excluded.
 - 2026-12-03: Protocol v1 approved by the user and frozen (commit 'p0: freeze protocol v1', annotated tag p0-protocol-v1).
+- 2026-12-04: Listing paging is stopped; the dataset file list is not verified and is not used for any threshold check.
+- 2026-12-06: P0 file scope set to all processed_dataset CSVs (compose+home+user, 556 files per the 2026-12-06 Kaggle inventory, excluding 3 rename.sh scripts); the earlier 196-file/duplicate assumption is retracted as unsupported (Amendment 1).
