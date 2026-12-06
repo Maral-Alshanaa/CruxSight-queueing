@@ -11,6 +11,11 @@ Done:
   in the repository yet; they will be written to docs/p0_audit.md at P0 Step 7.
 - P0 Step 2 (test plan, docs/PROTOCOL.md): approved by the user 2026-12-03;
   committed in the freeze commit ec6bc96 "p0: freeze protocol v1".
+- Amendment 1: commit f456803f2883eb2ddbba083f178cc502292f71eb, tag object
+  e9b6ba8406bcc6ad0f60ed109b4947c729f74e53, pushed 2026-12-06.
+- docs/p0_file_inventory.json is the tracked copy of the inventory Amendment 1 cites
+  (results/p0_audit/file_inventory.json, git-ignored), built while HEAD was at commit
+  9235495 (before the amendment commit and tag).
 
 Protocol status: FROZEN at annotated tag p0-protocol-v1 (commit
 ec6bc96ab8877c46b00dacee60406477ee81226e, tag object

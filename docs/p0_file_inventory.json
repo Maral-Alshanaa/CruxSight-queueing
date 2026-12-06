@@ -1,0 +1,4083 @@
+{
+  "provenance": {
+    "git_sha": "9235495db2f16fcf64f41515480ddb1261d0871e",
+    "git_dirty": true,
+    "timestamp_utc": "2026-12-06T10:45:09Z",
+    "source": "pages from bounded listing run, truncated before raw_dataset/",
+    "listing_command": ".venv\\Scripts\\kaggle datasets files gagansomashekar/microservices-bottleneck-detection-dataset --page-size 200 --format json [--page-token <previous>]",
+    "pages_scanned": 25,
+    "boundary": {
+      "page": 3,
+      "index_0_based": 163,
+      "meaning": "first entry whose name starts with 'raw_dataset/'"
+    },
+    "protocol_tag": "p0-protocol-v1",
+    "scope": "Names and sizes from the Kaggle listing only; no file downloaded or read."
+  },
+  "rules": {
+    "included": "entries before the boundary whose name starts with 'meta-data/' or 'processed_dataset/'",
+    "directory": "meta-data: 'meta-data/...'; compose|home|user: 'processed_dataset/<d>/...'; other: anything else",
+    "class": "base name: 'cpu_mem*' -> cpu_mem; 'cpu_*' (not cpu_mem) -> cpu_only; 'mem_*' -> mem_only; 'net_*' -> net_only; else unknown",
+    "possible_rerun": "name contains 'repeat' or 'rerun' (case-insensitive); name flag only, no conclusion about content"
+  },
+  "totals": {
+    "entries": 563,
+    "size_bytes": 26173034534,
+    "by_directory": {
+      "compose": 189,
+      "home": 185,
+      "meta-data": 4,
+      "user": 185
+    },
+    "by_class": {
+      "cpu_mem": 117,
+      "cpu_only": 229,
+      "mem_only": 120,
+      "net_only": 90,
+      "unknown": 7
+    },
+    "possible_rerun": 58,
+    "entries_before_boundary_not_kept": 0
+  },
+  "counts_by_directory_and_class": [
+    {
+      "directory": "compose",
+      "class": "cpu_mem",
+      "count": 39,
+      "size_bytes": 1033470375
+    },
+    {
+      "directory": "compose",
+      "class": "cpu_only",
+      "count": 79,
+      "size_bytes": 5235038703
+    },
+    {
+      "directory": "compose",
+      "class": "mem_only",
+      "count": 40,
+      "size_bytes": 924818723
+    },
+    {
+      "directory": "compose",
+      "class": "net_only",
+      "count": 30,
+      "size_bytes": 791682867
+    },
+    {
+      "directory": "compose",
+      "class": "unknown",
+      "count": 1,
+      "size_bytes": 81
+    },
+    {
+      "directory": "home",
+      "class": "cpu_mem",
+      "count": 39,
+      "size_bytes": 449912943
+    },
+    {
+      "directory": "home",
+      "class": "cpu_only",
+      "count": 75,
+      "size_bytes": 7716432277
+    },
+    {
+      "directory": "home",
+      "class": "mem_only",
+      "count": 40,
+      "size_bytes": 516273461
+    },
+    {
+      "directory": "home",
+      "class": "net_only",
+      "count": 30,
+      "size_bytes": 834378919
+    },
+    {
+      "directory": "home",
+      "class": "unknown",
+      "count": 1,
+      "size_bytes": 81
+    },
+    {
+      "directory": "meta-data",
+      "class": "unknown",
+      "count": 4,
+      "size_bytes": 3787
+    },
+    {
+      "directory": "user",
+      "class": "cpu_mem",
+      "count": 39,
+      "size_bytes": 593324154
+    },
+    {
+      "directory": "user",
+      "class": "cpu_only",
+      "count": 75,
+      "size_bytes": 6535790476
+    },
+    {
+      "directory": "user",
+      "class": "mem_only",
+      "count": 40,
+      "size_bytes": 577741865
+    },
+    {
+      "directory": "user",
+      "class": "net_only",
+      "count": 30,
+      "size_bytes": 964165741
+    },
+    {
+      "directory": "user",
+      "class": "unknown",
+      "count": 1,
+      "size_bytes": 81
+    }
+  ],
+  "files": [
+    {
+      "name": "meta-data/meta-data/compose_ms_rpc_map.csv",
+      "size": 1857,
+      "directory": "meta-data",
+      "class": "unknown",
+      "possible_rerun": false
+    },
+    {
+      "name": "meta-data/meta-data/home_ms_rpc_map.csv",
+      "size": 508,
+      "directory": "meta-data",
+      "class": "unknown",
+      "possible_rerun": false
+    },
+    {
+      "name": "meta-data/meta-data/placement.csv",
+      "size": 791,
+      "directory": "meta-data",
+      "class": "unknown",
+      "possible_rerun": false
+    },
+    {
+      "name": "meta-data/meta-data/user_ms_rpc_map.csv",
+      "size": 631,
+      "directory": "meta-data",
+      "class": "unknown",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug12_25min_200_0_graph_1.csv",
+      "size": 32529055,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug12_25min_200_1_graph_1.csv",
+      "size": 31687698,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug12_25min_200_2_graph_1.csv",
+      "size": 30663675,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug12_25min_200_3_graph_1.csv",
+      "size": 32028204,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug12_25min_200_4_graph_1.csv",
+      "size": 32043549,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug12_25min_200_5_graph_1.csv",
+      "size": 31833455,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug12_25min_200_6_graph_1.csv",
+      "size": 30302073,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug12_25min_200_7_graph_1.csv",
+      "size": 32766173,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug12_25min_200_8_graph_1.csv",
+      "size": 31991988,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug12_25min_200_9_graph_1.csv",
+      "size": 31865769,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug18_25min_800_0_graph_1.csv",
+      "size": 104292298,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug18_25min_800_1_graph_1.csv",
+      "size": 98179729,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug30_25min_800_0_graph_1.csv",
+      "size": 64771418,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug30_25min_800_1_graph_1.csv",
+      "size": 88452475,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug30_25min_800_2_graph_1.csv",
+      "size": 103003271,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug30_25min_800_3_graph_1.csv",
+      "size": 102860694,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug30_25min_800_4_graph_1.csv",
+      "size": 105288195,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug30_25min_800_5_graph_1.csv",
+      "size": 108768326,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug30_25min_800_6_graph_1.csv",
+      "size": 106204232,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug30_25min_800_7_graph_1.csv",
+      "size": 100257751,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug30_25min_800_8_graph_1.csv",
+      "size": 102950469,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug30_25min_800_9_graph_1.csv",
+      "size": 570021,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug9_25min_400_0_graph_1.csv",
+      "size": 70211668,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug9_25min_400_1_graph_1.csv",
+      "size": 71918019,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug9_25min_400_2_graph_1.csv",
+      "size": 71960876,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug9_25min_400_3_graph_1.csv",
+      "size": 50736977,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug9_25min_400_4_graph_1.csv",
+      "size": 68422973,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug9_25min_400_5_graph_1.csv",
+      "size": 65858060,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug9_25min_400_6_graph_1.csv",
+      "size": 69883168,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug9_25min_400_7_graph_1.csv",
+      "size": 66655010,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug9_25min_400_8_graph_1.csv",
+      "size": 66876480,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_aug9_25min_400_9_graph_1.csv",
+      "size": 66703936,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july28_800_0_graph_1.csv",
+      "size": 49035013,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july29_25min_800_0_graph_1.csv",
+      "size": 123188160,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july29_30min_800_0_graph_1.csv",
+      "size": 145304493,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july29_800_0_graph_1.csv",
+      "size": 151866092,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july30_25min_800_0_graph_1.csv",
+      "size": 100973860,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july30_25min_repeat_800_0_graph_1.csv",
+      "size": 112518436,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july30_25min_repeat_800_1_graph_1.csv",
+      "size": 84189028,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july30_25min_repeat_800_2_graph_1.csv",
+      "size": 87097590,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july31_25min_repeat_800_0_graph_1.csv",
+      "size": 78828565,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july31_25min_repeat_800_1_graph_1.csv",
+      "size": 122905897,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july31_25min_repeat_800_2_graph_1.csv",
+      "size": 67212970,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july31_25min_repeat_800_3_graph_1.csv",
+      "size": 91117146,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july31_25min_repeat_800_4_graph_1.csv",
+      "size": 106364865,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july31_25min_repeat_800_5_graph_1.csv",
+      "size": 84401478,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july31_25min_repeat_800_6_graph_1.csv",
+      "size": 7310556,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july31_25min_repeat_800_7_graph_1.csv",
+      "size": 61902125,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july31_25min_repeat_800_8_graph_1.csv",
+      "size": 97212775,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july31_25min_repeat_800_9_graph_1.csv",
+      "size": 22754677,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july31_25min_rerun_800_1_graph_1.csv",
+      "size": 57655898,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july31_25min_rerun_800_2_graph_1.csv",
+      "size": 117486152,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july31_25min_rerun_800_3_graph_1.csv",
+      "size": 105492430,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july31_25min_rerun_800_4_graph_1.csv",
+      "size": 88802683,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july31_25min_rerun_800_5_graph_1.csv",
+      "size": 100285063,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july31_25min_rerun_800_6_graph_1.csv",
+      "size": 93551926,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_july31_25min_rerun_800_7_graph_1.csv",
+      "size": 7009603,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_0_graph_1.csv",
+      "size": 29788729,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_10_graph_1.csv",
+      "size": 29203469,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_11_graph_1.csv",
+      "size": 25793552,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_12_graph_1.csv",
+      "size": 26569596,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_13_graph_1.csv",
+      "size": 29842378,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_14_graph_1.csv",
+      "size": 19597803,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_15_graph_1.csv",
+      "size": 31822521,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_16_graph_1.csv",
+      "size": 27415075,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_17_graph_1.csv",
+      "size": 26054087,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_18_graph_1.csv",
+      "size": 23493373,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_19_graph_1.csv",
+      "size": 28301066,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_1_graph_1.csv",
+      "size": 26540790,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_20_graph_1.csv",
+      "size": 17709149,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_21_graph_1.csv",
+      "size": 29838188,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_22_graph_1.csv",
+      "size": 26059082,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_23_graph_1.csv",
+      "size": 28423563,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_24_graph_1.csv",
+      "size": 31971191,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_25_graph_1.csv",
+      "size": 29953150,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_26_graph_1.csv",
+      "size": 25245154,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_27_graph_1.csv",
+      "size": 29008658,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_28_graph_1.csv",
+      "size": 25710207,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_29_graph_1.csv",
+      "size": 26256276,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_2_graph_1.csv",
+      "size": 21703501,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_3_graph_1.csv",
+      "size": 28647402,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_4_graph_1.csv",
+      "size": 26072666,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_5_graph_1.csv",
+      "size": 27938695,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_6_graph_1.csv",
+      "size": 28375539,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_7_graph_1.csv",
+      "size": 27848964,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_8_graph_1.csv",
+      "size": 18086055,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_oct2_10min_800_9_graph_1.csv",
+      "size": 29488046,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_sep29_10min_800_0_graph_1.csv",
+      "size": 29085377,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_sep29_10min_800_1_graph_1.csv",
+      "size": 29230363,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_sep29_10min_800_2_graph_1.csv",
+      "size": 18300312,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_sep29_10min_800_3_graph_1.csv",
+      "size": 27342100,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_sep29_10min_800_4_graph_1.csv",
+      "size": 14979455,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_sep29_10min_800_5_graph_1.csv",
+      "size": 26870547,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_sep29_10min_800_6_graph_1.csv",
+      "size": 27816719,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_sep29_10min_800_7_graph_1.csv",
+      "size": 33184646,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_mem_sep29_10min_800_8_graph_1.csv",
+      "size": 23902931,
+      "directory": "compose",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_sept20_10min_800_0_graph_1.csv",
+      "size": 28368043,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_sept20_10min_800_1_graph_1.csv",
+      "size": 29670580,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_sept20_10min_800_2_graph_1.csv",
+      "size": 22521811,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_sept20_10min_800_3_graph_1.csv",
+      "size": 30317552,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_sept20_10min_800_4_graph_1.csv",
+      "size": 27546354,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_sept20_10min_800_5_graph_1.csv",
+      "size": 29481107,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_sept20_10min_800_6_graph_1.csv",
+      "size": 29945055,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_sept20_10min_800_7_graph_1.csv",
+      "size": 30128325,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_sept20_10min_800_8_graph_1.csv",
+      "size": 27148477,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_sept4_25min_800_0_graph_1.csv",
+      "size": 110053106,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_sept4_25min_800_1_graph_1.csv",
+      "size": 80157316,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_sept4_25min_800_2_graph_1.csv",
+      "size": 84022317,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_sept4_25min_800_3_graph_1.csv",
+      "size": 28566031,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_sept4_25min_800_4_graph_1.csv",
+      "size": 22676391,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_sept4_25min_800_5_graph_1.csv",
+      "size": 1636208,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_sept4_25min_800_6_graph_1.csv",
+      "size": 566804,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_sept4_25min_800_7_graph_1.csv",
+      "size": 13131295,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_sept4_25min_800_8_graph_1.csv",
+      "size": 69389660,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_sept4_25min_800_9_graph_1.csv",
+      "size": 125471565,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_sept9_25min_800_0_graph_1.csv",
+      "size": 55994949,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_sept9_25min_800_1_graph_1.csv",
+      "size": 87294689,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/cpu_test_july24_800_0_graph_1.csv",
+      "size": 63945902,
+      "directory": "compose",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep22_10min_800_0_graph_1.csv",
+      "size": 28485566,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep22_10min_800_1_graph_1.csv",
+      "size": 26934005,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep22_10min_800_2_graph_1.csv",
+      "size": 22972787,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep22_10min_800_3_graph_1.csv",
+      "size": 27966676,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep22_10min_800_4_graph_1.csv",
+      "size": 29029919,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep22_10min_800_5_graph_1.csv",
+      "size": 28382992,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep22_10min_800_6_graph_1.csv",
+      "size": 28197584,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep22_10min_800_7_graph_1.csv",
+      "size": 26244826,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep22_10min_800_8_graph_1.csv",
+      "size": 23552632,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep22_10min_800_9_graph_1.csv",
+      "size": 24657609,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_0_graph_1.csv",
+      "size": 25413221,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_10_graph_1.csv",
+      "size": 19953927,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_11_graph_1.csv",
+      "size": 16594564,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_12_graph_1.csv",
+      "size": 28706282,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_13_graph_1.csv",
+      "size": 16570535,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_14_graph_1.csv",
+      "size": 24269906,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_15_graph_1.csv",
+      "size": 27044863,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_16_graph_1.csv",
+      "size": 28019165,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_17_graph_1.csv",
+      "size": 25712381,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_18_graph_1.csv",
+      "size": 25092615,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_19_graph_1.csv",
+      "size": 21999071,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_1_graph_1.csv",
+      "size": 26961771,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_20_graph_1.csv",
+      "size": 24224587,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_21_graph_1.csv",
+      "size": 11027609,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_22_graph_1.csv",
+      "size": 24155704,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_23_graph_1.csv",
+      "size": 11671297,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_24_graph_1.csv",
+      "size": 19547167,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_25_graph_1.csv",
+      "size": 18690105,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_26_graph_1.csv",
+      "size": 18221060,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_27_graph_1.csv",
+      "size": 25746759,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_28_graph_1.csv",
+      "size": 26505503,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_29_graph_1.csv",
+      "size": 26214582,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_2_graph_1.csv",
+      "size": 10180838,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_3_graph_1.csv",
+      "size": 26157908,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_4_graph_1.csv",
+      "size": 25632650,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_5_graph_1.csv",
+      "size": 21279868,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_6_graph_1.csv",
+      "size": 21179483,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_7_graph_1.csv",
+      "size": 18642142,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_8_graph_1.csv",
+      "size": 23383699,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep25_10min_800_9_graph_1.csv",
+      "size": 19594865,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_0_graph_1.csv",
+      "size": 10682766,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_10_graph_1.csv",
+      "size": 31270295,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_11_graph_1.csv",
+      "size": 30371913,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_12_graph_1.csv",
+      "size": 30999221,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_13_graph_1.csv",
+      "size": 29206655,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_14_graph_1.csv",
+      "size": 16342754,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_15_graph_1.csv",
+      "size": 28409822,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_16_graph_1.csv",
+      "size": 29835976,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_17_graph_1.csv",
+      "size": 27692833,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_18_graph_1.csv",
+      "size": 30124852,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_19_graph_1.csv",
+      "size": 29303722,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_1_graph_1.csv",
+      "size": 31513422,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_20_graph_1.csv",
+      "size": 28732622,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_21_graph_1.csv",
+      "size": 29460047,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_22_graph_1.csv",
+      "size": 30482190,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_23_graph_1.csv",
+      "size": 28575465,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_24_graph_1.csv",
+      "size": 27929953,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_25_graph_1.csv",
+      "size": 24508522,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_26_graph_1.csv",
+      "size": 11931609,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_27_graph_1.csv",
+      "size": 12547101,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_28_graph_1.csv",
+      "size": 12324450,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_29_graph_1.csv",
+      "size": 11025298,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_2_graph_1.csv",
+      "size": 31360625,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_3_graph_1.csv",
+      "size": 32155472,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_4_graph_1.csv",
+      "size": 31205184,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_5_graph_1.csv",
+      "size": 30226587,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_6_graph_1.csv",
+      "size": 30553804,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_7_graph_1.csv",
+      "size": 31146697,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_8_graph_1.csv",
+      "size": 31642652,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/net_oct4_10min_800_9_graph_1.csv",
+      "size": 30120358,
+      "directory": "compose",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/rename.sh",
+      "size": 81,
+      "directory": "compose",
+      "class": "unknown",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug12_25min_200_0_graph_2.csv",
+      "size": 65727286,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug12_25min_200_1_graph_2.csv",
+      "size": 66558809,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug12_25min_200_2_graph_2.csv",
+      "size": 64463117,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug12_25min_200_3_graph_2.csv",
+      "size": 25053264,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug12_25min_200_4_graph_2.csv",
+      "size": 66349716,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug12_25min_200_5_graph_2.csv",
+      "size": 65819802,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug12_25min_200_6_graph_2.csv",
+      "size": 66538513,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug12_25min_200_7_graph_2.csv",
+      "size": 64663694,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug12_25min_200_8_graph_2.csv",
+      "size": 66485019,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug12_25min_200_9_graph_2.csv",
+      "size": 24035315,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug18_25min_800_0_graph_2.csv",
+      "size": 167788207,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug18_25min_800_1_graph_2.csv",
+      "size": 161788689,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug30_25min_800_0_graph_2.csv",
+      "size": 135367033,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug30_25min_800_1_graph_2.csv",
+      "size": 164032700,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug30_25min_800_2_graph_2.csv",
+      "size": 175943023,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug30_25min_800_3_graph_2.csv",
+      "size": 181462281,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug30_25min_800_4_graph_2.csv",
+      "size": 178601682,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug30_25min_800_5_graph_2.csv",
+      "size": 173993203,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug30_25min_800_6_graph_2.csv",
+      "size": 182503799,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug30_25min_800_7_graph_2.csv",
+      "size": 170197890,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug30_25min_800_8_graph_2.csv",
+      "size": 179702770,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug30_25min_800_9_graph_2.csv",
+      "size": 14957089,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug9_25min_400_0_graph_2.csv",
+      "size": 139365287,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug9_25min_400_1_graph_2.csv",
+      "size": 138506798,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug9_25min_400_2_graph_2.csv",
+      "size": 138923188,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug9_25min_400_3_graph_2.csv",
+      "size": 109766216,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug9_25min_400_4_graph_2.csv",
+      "size": 138276227,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug9_25min_400_5_graph_2.csv",
+      "size": 136219164,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug9_25min_400_6_graph_2.csv",
+      "size": 138208647,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug9_25min_400_7_graph_2.csv",
+      "size": 136964275,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug9_25min_400_8_graph_2.csv",
+      "size": 138767709,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug9_25min_400_9_graph_2.csv",
+      "size": 136371964,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_july28_800_0_graph_2.csv",
+      "size": 51309051,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_july29_25min_800_0_graph_2.csv",
+      "size": 147390756,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_july30_25min_800_0_graph_2.csv",
+      "size": 124465446,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_july30_25min_repeat_800_0_graph_2.csv",
+      "size": 165899518,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_july30_25min_repeat_800_1_graph_2.csv",
+      "size": 135322661,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_july30_25min_repeat_800_2_graph_2.csv",
+      "size": 134065679,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_july31_25min_repeat_800_0_graph_2.csv",
+      "size": 141584609,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_july31_25min_repeat_800_2_graph_2.csv",
+      "size": 133828193,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_july31_25min_repeat_800_3_graph_2.csv",
+      "size": 184820307,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_july31_25min_repeat_800_5_graph_2.csv",
+      "size": 165845117,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_july31_25min_repeat_800_6_graph_2.csv",
+      "size": 29424288,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_july31_25min_repeat_800_7_graph_2.csv",
+      "size": 124864500,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_july31_25min_repeat_800_8_graph_2.csv",
+      "size": 179629056,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_july31_25min_repeat_800_9_graph_2.csv",
+      "size": 75441179,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_july31_25min_rerun_800_1_graph_2.csv",
+      "size": 95485400,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_july31_25min_rerun_800_3_graph_2.csv",
+      "size": 158836916,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_july31_25min_rerun_800_4_graph_2.csv",
+      "size": 152394546,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_july31_25min_rerun_800_5_graph_2.csv",
+      "size": 164113457,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_july31_25min_rerun_800_6_graph_2.csv",
+      "size": 150180790,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_july31_25min_rerun_800_7_graph_2.csv",
+      "size": 11446350,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_july31_25min_rerun_800_8_graph_2.csv",
+      "size": 96840,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_july31_25min_rerun_800_9_graph_2.csv",
+      "size": 1922170,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_0_graph_2.csv",
+      "size": 10509090,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_10_graph_2.csv",
+      "size": 11939213,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_11_graph_2.csv",
+      "size": 11654499,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_12_graph_2.csv",
+      "size": 11233499,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_13_graph_2.csv",
+      "size": 13934458,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_14_graph_2.csv",
+      "size": 11796506,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_15_graph_2.csv",
+      "size": 17502960,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_16_graph_2.csv",
+      "size": 12269024,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_17_graph_2.csv",
+      "size": 12538765,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_18_graph_2.csv",
+      "size": 9850215,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_19_graph_2.csv",
+      "size": 12244112,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_1_graph_2.csv",
+      "size": 10486967,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_20_graph_2.csv",
+      "size": 10046946,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_21_graph_2.csv",
+      "size": 12165836,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_22_graph_2.csv",
+      "size": 10163157,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_23_graph_2.csv",
+      "size": 11383992,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_24_graph_2.csv",
+      "size": 20007408,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_25_graph_2.csv",
+      "size": 11385359,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_26_graph_2.csv",
+      "size": 11105643,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_27_graph_2.csv",
+      "size": 10560717,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_28_graph_2.csv",
+      "size": 10049332,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_29_graph_2.csv",
+      "size": 11368482,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_2_graph_2.csv",
+      "size": 9518120,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_3_graph_2.csv",
+      "size": 12467567,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_4_graph_2.csv",
+      "size": 9457307,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_5_graph_2.csv",
+      "size": 10616812,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_6_graph_2.csv",
+      "size": 10881536,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_7_graph_2.csv",
+      "size": 3353361,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_8_graph_2.csv",
+      "size": 8597397,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_oct2_10min_800_9_graph_2.csv",
+      "size": 15693800,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_sep29_10min_800_0_graph_2.csv",
+      "size": 11308205,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_sep29_10min_800_1_graph_2.csv",
+      "size": 12468227,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_sep29_10min_800_2_graph_2.csv",
+      "size": 10225956,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_sep29_10min_800_3_graph_2.csv",
+      "size": 12561081,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_sep29_10min_800_4_graph_2.csv",
+      "size": 11278479,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_sep29_10min_800_5_graph_2.csv",
+      "size": 12972933,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_sep29_10min_800_6_graph_2.csv",
+      "size": 10556332,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_sep29_10min_800_7_graph_2.csv",
+      "size": 10514356,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_mem_sep29_10min_800_8_graph_2.csv",
+      "size": 13245294,
+      "directory": "home",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_sept20_10min_800_0_graph_2.csv",
+      "size": 26310855,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_sept20_10min_800_1_graph_2.csv",
+      "size": 26549159,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_sept20_10min_800_2_graph_2.csv",
+      "size": 27407614,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_sept20_10min_800_3_graph_2.csv",
+      "size": 28543739,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_sept20_10min_800_4_graph_2.csv",
+      "size": 26990816,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_sept20_10min_800_5_graph_2.csv",
+      "size": 29811596,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_sept20_10min_800_6_graph_2.csv",
+      "size": 26859796,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_sept20_10min_800_7_graph_2.csv",
+      "size": 27950695,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_sept20_10min_800_8_graph_2.csv",
+      "size": 28522944,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_sept4_25min_800_0_graph_2.csv",
+      "size": 174667943,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_sept4_25min_800_1_graph_2.csv",
+      "size": 151020261,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_sept4_25min_800_2_graph_2.csv",
+      "size": 153062526,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_sept4_25min_800_3_graph_2.csv",
+      "size": 78649608,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_sept4_25min_800_4_graph_2.csv",
+      "size": 54454004,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_sept4_25min_800_5_graph_2.csv",
+      "size": 20995552,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_sept4_25min_800_6_graph_2.csv",
+      "size": 21877434,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_sept4_25min_800_7_graph_2.csv",
+      "size": 44445259,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_sept4_25min_800_8_graph_2.csv",
+      "size": 125300359,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_sept9_25min_800_0_graph_2.csv",
+      "size": 75759731,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_sept9_25min_800_1_graph_2.csv",
+      "size": 134098232,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_test_july24_800_0_graph_2.csv",
+      "size": 91384949,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep22_10min_800_0_graph_2.csv",
+      "size": 18818140,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep22_10min_800_1_graph_2.csv",
+      "size": 15985958,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep22_10min_800_2_graph_2.csv",
+      "size": 16606307,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep22_10min_800_3_graph_2.csv",
+      "size": 12282446,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep22_10min_800_4_graph_2.csv",
+      "size": 13421257,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep22_10min_800_5_graph_2.csv",
+      "size": 14420793,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep22_10min_800_6_graph_2.csv",
+      "size": 15971423,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep22_10min_800_7_graph_2.csv",
+      "size": 19046870,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep22_10min_800_8_graph_2.csv",
+      "size": 16954678,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep22_10min_800_9_graph_2.csv",
+      "size": 15769478,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_0_graph_2.csv",
+      "size": 11101865,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_10_graph_2.csv",
+      "size": 12866209,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_11_graph_2.csv",
+      "size": 17447408,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_12_graph_2.csv",
+      "size": 12323354,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_13_graph_2.csv",
+      "size": 8894383,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_14_graph_2.csv",
+      "size": 10480116,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_15_graph_2.csv",
+      "size": 11237157,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_16_graph_2.csv",
+      "size": 10347330,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_17_graph_2.csv",
+      "size": 14282793,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_18_graph_2.csv",
+      "size": 9713756,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_19_graph_2.csv",
+      "size": 11421542,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_1_graph_2.csv",
+      "size": 13056035,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_20_graph_2.csv",
+      "size": 14249425,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_21_graph_2.csv",
+      "size": 12691594,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_22_graph_2.csv",
+      "size": 11804997,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_23_graph_2.csv",
+      "size": 12720098,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_24_graph_2.csv",
+      "size": 11631334,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_25_graph_2.csv",
+      "size": 9141115,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_26_graph_2.csv",
+      "size": 10483197,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_27_graph_2.csv",
+      "size": 11754911,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_28_graph_2.csv",
+      "size": 10158240,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_29_graph_2.csv",
+      "size": 11874891,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_2_graph_2.csv",
+      "size": 12033446,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_3_graph_2.csv",
+      "size": 9888698,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_4_graph_2.csv",
+      "size": 12015706,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_5_graph_2.csv",
+      "size": 10262738,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_6_graph_2.csv",
+      "size": 11565128,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_7_graph_2.csv",
+      "size": 9987124,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_8_graph_2.csv",
+      "size": 19089721,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_9_graph_2.csv",
+      "size": 12471800,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_0_graph_2.csv",
+      "size": 22255981,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_10_graph_2.csv",
+      "size": 28600118,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_11_graph_2.csv",
+      "size": 27855799,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_12_graph_2.csv",
+      "size": 26776232,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_13_graph_2.csv",
+      "size": 26647481,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_14_graph_2.csv",
+      "size": 27350317,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_15_graph_2.csv",
+      "size": 27915632,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_16_graph_2.csv",
+      "size": 27373158,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_17_graph_2.csv",
+      "size": 40375203,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_18_graph_2.csv",
+      "size": 40810038,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_19_graph_2.csv",
+      "size": 41285626,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_1_graph_2.csv",
+      "size": 29648020,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_20_graph_2.csv",
+      "size": 39386590,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_21_graph_2.csv",
+      "size": 39202610,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_22_graph_2.csv",
+      "size": 26922340,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_23_graph_2.csv",
+      "size": 26463349,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_24_graph_2.csv",
+      "size": 21538942,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_25_graph_2.csv",
+      "size": 23167887,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_26_graph_2.csv",
+      "size": 13197132,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_27_graph_2.csv",
+      "size": 12705441,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_28_graph_2.csv",
+      "size": 11177039,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_29_graph_2.csv",
+      "size": 11770917,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_2_graph_2.csv",
+      "size": 29760905,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_3_graph_2.csv",
+      "size": 29609997,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_4_graph_2.csv",
+      "size": 30495088,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_5_graph_2.csv",
+      "size": 29536991,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_6_graph_2.csv",
+      "size": 33420929,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_7_graph_2.csv",
+      "size": 28695672,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_8_graph_2.csv",
+      "size": 30768488,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_9_graph_2.csv",
+      "size": 29664997,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/rename.sh",
+      "size": 81,
+      "directory": "home",
+      "class": "unknown",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug12_25min_200_0_graph_2.csv",
+      "size": 42570143,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug12_25min_200_1_graph_2.csv",
+      "size": 42810835,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug12_25min_200_2_graph_2.csv",
+      "size": 41976164,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug12_25min_200_3_graph_2.csv",
+      "size": 42607876,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug12_25min_200_4_graph_2.csv",
+      "size": 42874709,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug12_25min_200_5_graph_2.csv",
+      "size": 42637237,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug12_25min_200_6_graph_2.csv",
+      "size": 42349722,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug12_25min_200_7_graph_2.csv",
+      "size": 43034606,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug12_25min_200_8_graph_2.csv",
+      "size": 42805370,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug12_25min_200_9_graph_2.csv",
+      "size": 42773602,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug18_25min_800_0_graph_2.csv",
+      "size": 143274983,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug18_25min_800_1_graph_2.csv",
+      "size": 134856581,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug30_25min_800_0_graph_2.csv",
+      "size": 111734644,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug30_25min_800_1_graph_2.csv",
+      "size": 137479997,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug30_25min_800_2_graph_2.csv",
+      "size": 148949209,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug30_25min_800_3_graph_2.csv",
+      "size": 150118945,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug30_25min_800_4_graph_2.csv",
+      "size": 149171970,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug30_25min_800_5_graph_2.csv",
+      "size": 146485366,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug30_25min_800_6_graph_2.csv",
+      "size": 152845070,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug30_25min_800_7_graph_2.csv",
+      "size": 142142039,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug30_25min_800_8_graph_2.csv",
+      "size": 151723071,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug30_25min_800_9_graph_2.csv",
+      "size": 12280899,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug9_25min_400_0_graph_2.csv",
+      "size": 102624787,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug9_25min_400_1_graph_2.csv",
+      "size": 103881839,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug9_25min_400_2_graph_2.csv",
+      "size": 103447329,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug9_25min_400_3_graph_2.csv",
+      "size": 81518033,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug9_25min_400_4_graph_2.csv",
+      "size": 102232019,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug9_25min_400_5_graph_2.csv",
+      "size": 102698768,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug9_25min_400_6_graph_2.csv",
+      "size": 103878362,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug9_25min_400_7_graph_2.csv",
+      "size": 102260310,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug9_25min_400_8_graph_2.csv",
+      "size": 101949767,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_aug9_25min_400_9_graph_2.csv",
+      "size": 102410379,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_july28_800_0_graph_2.csv",
+      "size": 58152640,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_july29_25min_800_0_graph_2.csv",
+      "size": 133046027,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_july30_25min_800_0_graph_2.csv",
+      "size": 112505404,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_july30_25min_repeat_800_0_graph_2.csv",
+      "size": 152038467,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_july30_25min_repeat_800_1_graph_2.csv",
+      "size": 127904549,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_july30_25min_repeat_800_2_graph_2.csv",
+      "size": 123002697,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_july31_25min_repeat_800_0_graph_2.csv",
+      "size": 134459339,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_july31_25min_repeat_800_2_graph_2.csv",
+      "size": 112132366,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_july31_25min_repeat_800_3_graph_2.csv",
+      "size": 151003474,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_july31_25min_repeat_800_5_graph_2.csv",
+      "size": 138870600,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_july31_25min_repeat_800_6_graph_2.csv",
+      "size": 23156733,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_july31_25min_repeat_800_7_graph_2.csv",
+      "size": 101532046,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_july31_25min_repeat_800_8_graph_2.csv",
+      "size": 151058579,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_july31_25min_repeat_800_9_graph_2.csv",
+      "size": 59684788,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_july31_25min_rerun_800_1_graph_2.csv",
+      "size": 102829271,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_july31_25min_rerun_800_3_graph_2.csv",
+      "size": 150664849,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_july31_25min_rerun_800_4_graph_2.csv",
+      "size": 138046325,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_july31_25min_rerun_800_5_graph_2.csv",
+      "size": 149079813,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_july31_25min_rerun_800_6_graph_2.csv",
+      "size": 140155220,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_july31_25min_rerun_800_7_graph_2.csv",
+      "size": 9183255,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_july31_25min_rerun_800_8_graph_2.csv",
+      "size": 7443,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_july31_25min_rerun_800_9_graph_2.csv",
+      "size": 1240138,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_0_graph_2.csv",
+      "size": 16083242,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_10_graph_2.csv",
+      "size": 14713862,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_11_graph_2.csv",
+      "size": 15138991,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_12_graph_2.csv",
+      "size": 13755757,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_13_graph_2.csv",
+      "size": 20018339,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_14_graph_2.csv",
+      "size": 12579217,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_15_graph_2.csv",
+      "size": 24872007,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_16_graph_2.csv",
+      "size": 15174068,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_17_graph_2.csv",
+      "size": 14877427,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_18_graph_2.csv",
+      "size": 13736225,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_19_graph_2.csv",
+      "size": 14036511,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_1_graph_2.csv",
+      "size": 12978370,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_20_graph_2.csv",
+      "size": 13942430,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_21_graph_2.csv",
+      "size": 15322033,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_22_graph_2.csv",
+      "size": 14693685,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_23_graph_2.csv",
+      "size": 15327777,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_24_graph_2.csv",
+      "size": 27727298,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_25_graph_2.csv",
+      "size": 13606566,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_26_graph_2.csv",
+      "size": 12806308,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_27_graph_2.csv",
+      "size": 15021431,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_28_graph_2.csv",
+      "size": 11683547,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_29_graph_2.csv",
+      "size": 14509561,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_2_graph_2.csv",
+      "size": 12183619,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_3_graph_2.csv",
+      "size": 15841670,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_4_graph_2.csv",
+      "size": 14323160,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_5_graph_2.csv",
+      "size": 14898910,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_6_graph_2.csv",
+      "size": 13735743,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_7_graph_2.csv",
+      "size": 16265529,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_8_graph_2.csv",
+      "size": 12962743,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_oct2_10min_800_9_graph_2.csv",
+      "size": 21684113,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_sep29_10min_800_0_graph_2.csv",
+      "size": 14413144,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_sep29_10min_800_1_graph_2.csv",
+      "size": 14420699,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_sep29_10min_800_2_graph_2.csv",
+      "size": 9731087,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_sep29_10min_800_3_graph_2.csv",
+      "size": 16012216,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_sep29_10min_800_4_graph_2.csv",
+      "size": 13585821,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_sep29_10min_800_5_graph_2.csv",
+      "size": 15024162,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_sep29_10min_800_6_graph_2.csv",
+      "size": 14515110,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_sep29_10min_800_7_graph_2.csv",
+      "size": 15579716,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_mem_sep29_10min_800_8_graph_2.csv",
+      "size": 15542060,
+      "directory": "user",
+      "class": "cpu_mem",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_sept20_10min_800_0_graph_2.csv",
+      "size": 30834744,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_sept20_10min_800_1_graph_2.csv",
+      "size": 32447866,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_sept20_10min_800_2_graph_2.csv",
+      "size": 26510138,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_sept20_10min_800_3_graph_2.csv",
+      "size": 31731037,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_sept20_10min_800_4_graph_2.csv",
+      "size": 30478327,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_sept20_10min_800_5_graph_2.csv",
+      "size": 30749698,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_sept20_10min_800_6_graph_2.csv",
+      "size": 31802087,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_sept20_10min_800_7_graph_2.csv",
+      "size": 31250464,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_sept20_10min_800_8_graph_2.csv",
+      "size": 31001050,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_sept4_25min_800_0_graph_2.csv",
+      "size": 148663819,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_sept4_25min_800_1_graph_2.csv",
+      "size": 128270224,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_sept4_25min_800_2_graph_2.csv",
+      "size": 129172672,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_sept4_25min_800_3_graph_2.csv",
+      "size": 62806457,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_sept4_25min_800_4_graph_2.csv",
+      "size": 44426687,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_sept4_25min_800_5_graph_2.csv",
+      "size": 15417596,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_sept4_25min_800_6_graph_2.csv",
+      "size": 16742844,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_sept4_25min_800_7_graph_2.csv",
+      "size": 35697103,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_sept4_25min_800_8_graph_2.csv",
+      "size": 103361755,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_sept9_25min_800_0_graph_2.csv",
+      "size": 79836595,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_sept9_25min_800_1_graph_2.csv",
+      "size": 131059982,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_test_july24_800_0_graph_2.csv",
+      "size": 79370677,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep22_10min_800_0_graph_2.csv",
+      "size": 22258648,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep22_10min_800_1_graph_2.csv",
+      "size": 21033270,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep22_10min_800_2_graph_2.csv",
+      "size": 18529225,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep22_10min_800_3_graph_2.csv",
+      "size": 14366559,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep22_10min_800_4_graph_2.csv",
+      "size": 15999185,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep22_10min_800_5_graph_2.csv",
+      "size": 16437170,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep22_10min_800_6_graph_2.csv",
+      "size": 16763880,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep22_10min_800_7_graph_2.csv",
+      "size": 20460962,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep22_10min_800_8_graph_2.csv",
+      "size": 19035614,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep22_10min_800_9_graph_2.csv",
+      "size": 16872049,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_0_graph_2.csv",
+      "size": 10672883,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_10_graph_2.csv",
+      "size": 11670091,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_11_graph_2.csv",
+      "size": 18578480,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_12_graph_2.csv",
+      "size": 13041428,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_13_graph_2.csv",
+      "size": 7895123,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_14_graph_2.csv",
+      "size": 11083122,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_15_graph_2.csv",
+      "size": 14387980,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_16_graph_2.csv",
+      "size": 12787664,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_17_graph_2.csv",
+      "size": 14509252,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_18_graph_2.csv",
+      "size": 12947814,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_19_graph_2.csv",
+      "size": 12153740,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_1_graph_2.csv",
+      "size": 15465282,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_20_graph_2.csv",
+      "size": 17230802,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_21_graph_2.csv",
+      "size": 14100080,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_22_graph_2.csv",
+      "size": 13890013,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_23_graph_2.csv",
+      "size": 15177532,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_24_graph_2.csv",
+      "size": 12559155,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_25_graph_2.csv",
+      "size": 9452331,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_26_graph_2.csv",
+      "size": 13269189,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_27_graph_2.csv",
+      "size": 12666002,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_28_graph_2.csv",
+      "size": 11046822,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_29_graph_2.csv",
+      "size": 12014033,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_2_graph_2.csv",
+      "size": 13793958,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_3_graph_2.csv",
+      "size": 12256892,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_4_graph_2.csv",
+      "size": 14749309,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_5_graph_2.csv",
+      "size": 10565504,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_6_graph_2.csv",
+      "size": 11742711,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_7_graph_2.csv",
+      "size": 12139170,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_8_graph_2.csv",
+      "size": 21306022,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_9_graph_2.csv",
+      "size": 12832919,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_0_graph_2.csv",
+      "size": 21346063,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_10_graph_2.csv",
+      "size": 33680139,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_11_graph_2.csv",
+      "size": 32731336,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_12_graph_2.csv",
+      "size": 34174909,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_13_graph_2.csv",
+      "size": 32663132,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_14_graph_2.csv",
+      "size": 25638990,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_15_graph_2.csv",
+      "size": 33153115,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_16_graph_2.csv",
+      "size": 33389789,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_17_graph_2.csv",
+      "size": 33464044,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_18_graph_2.csv",
+      "size": 33991201,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_19_graph_2.csv",
+      "size": 33584630,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_1_graph_2.csv",
+      "size": 34063694,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_20_graph_2.csv",
+      "size": 33888893,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_21_graph_2.csv",
+      "size": 33864739,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_22_graph_2.csv",
+      "size": 29768697,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_23_graph_2.csv",
+      "size": 30713656,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_24_graph_2.csv",
+      "size": 27157650,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_25_graph_2.csv",
+      "size": 25951936,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_26_graph_2.csv",
+      "size": 31956231,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_27_graph_2.csv",
+      "size": 32858739,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_28_graph_2.csv",
+      "size": 33033193,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_29_graph_2.csv",
+      "size": 32962843,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_2_graph_2.csv",
+      "size": 33741029,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_3_graph_2.csv",
+      "size": 34017746,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_4_graph_2.csv",
+      "size": 33831165,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_5_graph_2.csv",
+      "size": 33517512,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_6_graph_2.csv",
+      "size": 33175084,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_7_graph_2.csv",
+      "size": 34170901,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_8_graph_2.csv",
+      "size": 33987298,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_9_graph_2.csv",
+      "size": 33687387,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/rename.sh",
+      "size": 81,
+      "directory": "user",
+      "class": "unknown",
+      "possible_rerun": false
+    }
+  ]
+}
