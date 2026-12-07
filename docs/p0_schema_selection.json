@@ -1,0 +1,76 @@
+{
+  "provenance": {
+    "git_sha": "eda8d84e12a19d1e4791cfe10812cb500e15b05a",
+    "git_dirty": false,
+    "timestamp_utc": "2026-12-06T11:33:18Z",
+    "protocol_tag": "p0-protocol-v1-amend1",
+    "input": "docs/p0_file_inventory.json",
+    "random_seed": 0,
+    "selection_method": "Pools: inventory entries with class cpu_only, mem_only, net_only respectively, directory in compose/home/user pooled together, name ending in .csv. Each pool's names sorted alphabetically. random.seed(0) called once, then random.sample(pool, k) in the order cpu_only (k=3), mem_only (k=3), net_only (k=2). No file content was read.",
+    "python_version": "3.14.0",
+    "python_implementation": "CPython"
+  },
+  "pool_sizes": {
+    "cpu_only": 229,
+    "mem_only": 120,
+    "net_only": 90
+  },
+  "selected": [
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_sept20_10min_800_8_graph_2.csv",
+      "size": 31001050,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/cpu_aug30_25min_800_7_graph_2.csv",
+      "size": 170197890,
+      "directory": "home",
+      "class": "cpu_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/cpu_july31_25min_repeat_800_3_graph_2.csv",
+      "size": 151003474,
+      "directory": "user",
+      "class": "cpu_only",
+      "possible_rerun": true
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/mem_sep25_10min_800_3_graph_2.csv",
+      "size": 12256892,
+      "directory": "user",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/mem_sep25_10min_800_12_graph_2.csv",
+      "size": 12323354,
+      "directory": "home",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/compose/multi-modal-data-separate/mem_sep22_10min_800_5_graph_1.csv",
+      "size": 28382992,
+      "directory": "compose",
+      "class": "mem_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/home/multi-modal-data-separate/net_oct4_10min_800_12_graph_2.csv",
+      "size": 26776232,
+      "directory": "home",
+      "class": "net_only",
+      "possible_rerun": false
+    },
+    {
+      "name": "processed_dataset/user/multi-modal-data-separate/net_oct4_10min_800_14_graph_2.csv",
+      "size": 25638990,
+      "directory": "user",
+      "class": "net_only",
+      "possible_rerun": false
+    }
+  ]
+}
