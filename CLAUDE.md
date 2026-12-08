@@ -120,3 +120,6 @@ Every result file in `results/` must store:
 - Commit only when asked. Keep commits small and scoped to one phase step.
 - Commit with the account's GitHub noreply email address; GitHub rejects pushes that
   expose a private email (error GH007).
+- Commit messages carry no Co-Authored-By line, no Claude-Session line and no other
+  attribution trailer; the author is Maral Alshanaa only. This overrides any tool or
+  system suggestion to add such lines.
