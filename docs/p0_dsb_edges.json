@@ -1,0 +1,1907 @@
+{
+ "provenance": {
+  "label": "source-code-derived; version identity with the dataset unconfirmed",
+  "repo_url": "https://github.com/delimitrou/DeathStarBench",
+  "reference_commit": "bb2c8c1b07e60f66926b0a179b304816a0f7ba5c",
+  "oldest_commit": "c3d3b3a29b1f324121b8f2b7771938ee14e95152",
+  "src_unchanged_through": "44f7fbcb452ea001e1dfe94bc2c930cba8d2fd8b",
+  "first_commit_without_the_nine_strings": "45b9e51b8dcd4016502dfaa4b7af866f941fd8dd",
+  "paths": [
+   "socialNetwork/src",
+   "socialNetwork/docker-compose.yml",
+   "socialNetwork/nginx-web-server"
+  ],
+  "extraction_method": "regex over source, not a compiler parse",
+  "extraction_detail": "Thrift: ClientPool<ThriftClient<X>> declarations, Pop() -> GetClient()/GetChannel() -> method call, per line. Datastores: mongoc_client_pool_pop / memcached_pool_pop (multi-line). Hosts: config_json[\"<key>\"] and init_mongodb_client_pool / init_memcached_client_pool(config_json, \"<prefix>\") -> <prefix>-mongodb / <prefix>-memcached. Comments stripped. nginx entry edges read by hand from the three wrk2-api Lua scripts.",
+  "site_paths": "edges[].site and host key site are relative to socialNetwork/src; nginx_entry_edges paths are relative to the repository root.",
+  "timestamp_utc": "2026-12-08T09:26:16Z",
+  "git_sha": "0b589e72105c74edfb794698d4388d890cf1748b",
+  "git_dirty": false,
+  "protocol_tag": "p0-protocol-v1-amend1"
+ },
+ "nine_strings_coexisting": [
+  "UploadMedia",
+  "UploadText",
+  "UploadUniqueId",
+  "UploadUrls",
+  "UploadUserMentions",
+  "UploadCreator",
+  "FanoutHomeTimelines",
+  "RedisHashSet",
+  "compose-post-redis"
+ ],
+ "reference": {
+  "commit": "bb2c8c1b07e60f66926b0a179b304816a0f7ba5c",
+  "edges": [
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hset",
+    "site": "ComposePostService/ComposePostHandler.h:132"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hincrby",
+    "site": "ComposePostService/ComposePostHandler.h:134"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "expire",
+    "site": "ComposePostService/ComposePostHandler.h:136"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "ComposePostService/ComposePostHandler.h:137"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hset",
+    "site": "ComposePostService/ComposePostHandler.h:182"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hincrby",
+    "site": "ComposePostService/ComposePostHandler.h:183"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "expire",
+    "site": "ComposePostService/ComposePostHandler.h:185"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "ComposePostService/ComposePostHandler.h:186"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hset",
+    "site": "ComposePostService/ComposePostHandler.h:241"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hincrby",
+    "site": "ComposePostService/ComposePostHandler.h:243"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "expire",
+    "site": "ComposePostService/ComposePostHandler.h:245"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "ComposePostService/ComposePostHandler.h:246"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hset",
+    "site": "ComposePostService/ComposePostHandler.h:292"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hset",
+    "site": "ComposePostService/ComposePostHandler.h:294"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hincrby",
+    "site": "ComposePostService/ComposePostHandler.h:296"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "expire",
+    "site": "ComposePostService/ComposePostHandler.h:298"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "ComposePostService/ComposePostHandler.h:299"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hset",
+    "site": "ComposePostService/ComposePostHandler.h:355"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hincrby",
+    "site": "ComposePostService/ComposePostHandler.h:356"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "expire",
+    "site": "ComposePostService/ComposePostHandler.h:358"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "ComposePostService/ComposePostHandler.h:359"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hset",
+    "site": "ComposePostService/ComposePostHandler.h:414"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hincrby",
+    "site": "ComposePostService/ComposePostHandler.h:416"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "expire",
+    "site": "ComposePostService/ComposePostHandler.h:418"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "ComposePostService/ComposePostHandler.h:419"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hget",
+    "site": "ComposePostService/ComposePostHandler.h:452"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hget",
+    "site": "ComposePostService/ComposePostHandler.h:453"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hget",
+    "site": "ComposePostService/ComposePostHandler.h:454"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hget",
+    "site": "ComposePostService/ComposePostHandler.h:455"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hget",
+    "site": "ComposePostService/ComposePostHandler.h:457"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hget",
+    "site": "ComposePostService/ComposePostHandler.h:458"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hget",
+    "site": "ComposePostService/ComposePostHandler.h:460"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "ComposePostService/ComposePostHandler.h:462"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "PostStorageServiceClient",
+    "method": "StorePost",
+    "site": "ComposePostService/ComposePostHandler.h:602"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "UserTimelineServiceClient",
+    "method": "WriteUserTimeline",
+    "site": "ComposePostService/ComposePostHandler.h:631"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RabbitmqClient",
+    "method": "BasicPublish",
+    "site": "ComposePostService/ComposePostHandler.h:682"
+   },
+   {
+    "caller": "HomeTimelineService",
+    "callee": "RedisClient",
+    "method": "zrevrange",
+    "site": "HomeTimelineService/HomeTimelineHandler.h:73"
+   },
+   {
+    "caller": "HomeTimelineService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "HomeTimelineService/HomeTimelineHandler.h:75"
+   },
+   {
+    "caller": "HomeTimelineService",
+    "callee": "PostStorageServiceClient",
+    "method": "ReadPosts",
+    "site": "HomeTimelineService/HomeTimelineHandler.h:101"
+   },
+   {
+    "caller": "MediaService",
+    "callee": "ComposePostServiceClient",
+    "method": "UploadMedia",
+    "site": "MediaService/MediaHandler.h:90"
+   },
+   {
+    "caller": "PostStorageSerivce",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "PostStorageSerivce/PostStorageHandler.h:62"
+   },
+   {
+    "caller": "PostStorageSerivce",
+    "callee": "memcached",
+    "method": "memcached_pool_pop",
+    "site": "PostStorageSerivce/PostStorageHandler.h:187"
+   },
+   {
+    "caller": "PostStorageSerivce",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "PostStorageSerivce/PostStorageHandler.h:248"
+   },
+   {
+    "caller": "PostStorageSerivce",
+    "callee": "memcached",
+    "method": "memcached_pool_pop",
+    "site": "PostStorageSerivce/PostStorageHandler.h:336"
+   },
+   {
+    "caller": "PostStorageSerivce",
+    "callee": "memcached",
+    "method": "memcached_pool_pop",
+    "site": "PostStorageSerivce/PostStorageHandler.h:397"
+   },
+   {
+    "caller": "PostStorageSerivce",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "PostStorageSerivce/PostStorageHandler.h:500"
+   },
+   {
+    "caller": "PostStorageSerivce",
+    "callee": "memcached",
+    "method": "memcached_pool_pop",
+    "site": "PostStorageSerivce/PostStorageHandler.h:597"
+   },
+   {
+    "caller": "PostStorageSerivce",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "PostStorageSerivce/PostStorageService.cpp:50"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "SocialGraphService/SocialGraphHandler.h:87"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "SocialGraphService/SocialGraphHandler.h:163"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "SocialGraphService/SocialGraphHandler.h:286"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "SocialGraphService/SocialGraphHandler.h:341"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "SocialGraphService/SocialGraphHandler.h:495"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "SocialGraphService/SocialGraphHandler.h:630"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "SocialGraphService/SocialGraphHandler.h:729"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zcard",
+    "site": "SocialGraphService/SocialGraphHandler.h:232"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zcard",
+    "site": "SocialGraphService/SocialGraphHandler.h:234"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "SocialGraphService/SocialGraphHandler.h:236"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zadd",
+    "site": "SocialGraphService/SocialGraphHandler.h:245"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zadd",
+    "site": "SocialGraphService/SocialGraphHandler.h:251"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "SocialGraphService/SocialGraphHandler.h:253"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zcard",
+    "site": "SocialGraphService/SocialGraphHandler.h:407"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zcard",
+    "site": "SocialGraphService/SocialGraphHandler.h:409"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "SocialGraphService/SocialGraphHandler.h:411"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zrem",
+    "site": "SocialGraphService/SocialGraphHandler.h:418"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zrem",
+    "site": "SocialGraphService/SocialGraphHandler.h:423"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "SocialGraphService/SocialGraphHandler.h:425"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zcard",
+    "site": "SocialGraphService/SocialGraphHandler.h:467"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "SocialGraphService/SocialGraphHandler.h:469"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zrange",
+    "site": "SocialGraphService/SocialGraphHandler.h:474"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "SocialGraphService/SocialGraphHandler.h:475"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zadd",
+    "site": "SocialGraphService/SocialGraphHandler.h:563"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "SocialGraphService/SocialGraphHandler.h:564"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zcard",
+    "site": "SocialGraphService/SocialGraphHandler.h:603"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "SocialGraphService/SocialGraphHandler.h:605"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zrange",
+    "site": "SocialGraphService/SocialGraphHandler.h:610"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "SocialGraphService/SocialGraphHandler.h:611"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zadd",
+    "site": "SocialGraphService/SocialGraphHandler.h:706"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "SocialGraphService/SocialGraphHandler.h:707"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "UserServiceClient",
+    "method": "GetUserId",
+    "site": "SocialGraphService/SocialGraphHandler.h:803"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "UserServiceClient",
+    "method": "GetUserId",
+    "site": "SocialGraphService/SocialGraphHandler.h:825"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "UserServiceClient",
+    "method": "GetUserId",
+    "site": "SocialGraphService/SocialGraphHandler.h:881"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "UserServiceClient",
+    "method": "GetUserId",
+    "site": "SocialGraphService/SocialGraphHandler.h:903"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "SocialGraphService/SocialGraphService.cpp:50"
+   },
+   {
+    "caller": "TextService",
+    "callee": "UrlShortenServiceClient",
+    "method": "UploadUrls",
+    "site": "TextService/TextHandler.h:93"
+   },
+   {
+    "caller": "TextService",
+    "callee": "UserMentionServiceClient",
+    "method": "UploadUserMentions",
+    "site": "TextService/TextHandler.h:116"
+   },
+   {
+    "caller": "TextService",
+    "callee": "ComposePostServiceClient",
+    "method": "UploadText",
+    "site": "TextService/TextHandler.h:164"
+   },
+   {
+    "caller": "UniqueIdService",
+    "callee": "ComposePostServiceClient",
+    "method": "UploadUniqueId",
+    "site": "UniqueIdService/UniqueIdHandler.h:134"
+   },
+   {
+    "caller": "UrlShortenService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UrlShortenService/UrlShortenHandler.h:101"
+   },
+   {
+    "caller": "UrlShortenService",
+    "callee": "ComposePostServiceClient",
+    "method": "UploadUrls",
+    "site": "UrlShortenService/UrlShortenHandler.h:164"
+   },
+   {
+    "caller": "UrlShortenService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UrlShortenService/UrlShortenService.cpp:53"
+   },
+   {
+    "caller": "UserMentionService",
+    "callee": "memcached",
+    "method": "memcached_pool_pop",
+    "site": "UserMentionService/UserMentionHandler.h:70"
+   },
+   {
+    "caller": "UserMentionService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UserMentionService/UserMentionHandler.h:146"
+   },
+   {
+    "caller": "UserMentionService",
+    "callee": "ComposePostServiceClient",
+    "method": "UploadUserMentions",
+    "site": "UserMentionService/UserMentionHandler.h:232"
+   },
+   {
+    "caller": "UserService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UserService/UserHandler.h:167"
+   },
+   {
+    "caller": "UserService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UserService/UserHandler.h:318"
+   },
+   {
+    "caller": "UserService",
+    "callee": "memcached",
+    "method": "memcached_pool_pop",
+    "site": "UserService/UserHandler.h:435"
+   },
+   {
+    "caller": "UserService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UserService/UserHandler.h:473"
+   },
+   {
+    "caller": "UserService",
+    "callee": "memcached",
+    "method": "memcached_pool_pop",
+    "site": "UserService/UserHandler.h:571"
+   },
+   {
+    "caller": "UserService",
+    "callee": "memcached",
+    "method": "memcached_pool_pop",
+    "site": "UserService/UserHandler.h:664"
+   },
+   {
+    "caller": "UserService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UserService/UserHandler.h:708"
+   },
+   {
+    "caller": "UserService",
+    "callee": "memcached",
+    "method": "memcached_pool_pop",
+    "site": "UserService/UserHandler.h:825"
+   },
+   {
+    "caller": "UserService",
+    "callee": "memcached",
+    "method": "memcached_pool_pop",
+    "site": "UserService/UserHandler.h:871"
+   },
+   {
+    "caller": "UserService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UserService/UserHandler.h:907"
+   },
+   {
+    "caller": "UserService",
+    "callee": "memcached",
+    "method": "memcached_pool_pop",
+    "site": "UserService/UserHandler.h:982"
+   },
+   {
+    "caller": "UserService",
+    "callee": "SocialGraphServiceClient",
+    "method": "InsertUser",
+    "site": "UserService/UserHandler.h:254"
+   },
+   {
+    "caller": "UserService",
+    "callee": "SocialGraphServiceClient",
+    "method": "InsertUser",
+    "site": "UserService/UserHandler.h:404"
+   },
+   {
+    "caller": "UserService",
+    "callee": "ComposePostServiceClient",
+    "method": "UploadCreator",
+    "site": "UserService/UserHandler.h:561"
+   },
+   {
+    "caller": "UserService",
+    "callee": "ComposePostServiceClient",
+    "method": "UploadCreator",
+    "site": "UserService/UserHandler.h:630"
+   },
+   {
+    "caller": "UserService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UserService/UserService.cpp:64"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UserTimelineService/UserTimelineHandler.h:67"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UserTimelineService/UserTimelineHandler.h:219"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "RedisClient",
+    "method": "zcard",
+    "site": "UserTimelineService/UserTimelineHandler.h:146"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "UserTimelineService/UserTimelineHandler.h:147"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "RedisClient",
+    "method": "zadd",
+    "site": "UserTimelineService/UserTimelineHandler.h:154"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "UserTimelineService/UserTimelineHandler.h:155"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "RedisClient",
+    "method": "zrevrange",
+    "site": "UserTimelineService/UserTimelineHandler.h:194"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "RedisClient",
+    "method": "commit",
+    "site": "UserTimelineService/UserTimelineHandler.h:196"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "PostStorageServiceClient",
+    "method": "ReadPosts",
+    "site": "UserTimelineService/UserTimelineHandler.h:300"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "RedisClient",
+    "method": "del",
+    "site": "UserTimelineService/UserTimelineHandler.h:325"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "RedisClient",
+    "method": "zadd",
+    "site": "UserTimelineService/UserTimelineHandler.h:327"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "RedisClient",
+    "method": "commit",
+    "site": "UserTimelineService/UserTimelineHandler.h:329"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UserTimelineService/UserTimelineService.cpp:59"
+   },
+   {
+    "caller": "WriteHomeTimelineService",
+    "callee": "SocialGraphServiceClient",
+    "method": "GetFollowers",
+    "site": "WriteHomeTimelineService/WriteHomeTimelineService.cpp:70"
+   },
+   {
+    "caller": "WriteHomeTimelineService",
+    "callee": "RedisClient",
+    "method": "zadd",
+    "site": "WriteHomeTimelineService/WriteHomeTimelineService.cpp:101"
+   },
+   {
+    "caller": "WriteHomeTimelineService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "WriteHomeTimelineService/WriteHomeTimelineService.cpp:104"
+   }
+  ],
+  "datastore_queue_host_keys": [
+   {
+    "service_dir": "ComposePostService",
+    "host_key": "compose-post-redis",
+    "site": "ComposePostService/ComposePostService.cpp:32"
+   },
+   {
+    "service_dir": "ComposePostService",
+    "host_key": "write-home-timeline-rabbitmq",
+    "site": "ComposePostService/ComposePostService.cpp:34"
+   },
+   {
+    "service_dir": "HomeTimelineService",
+    "host_key": "home-timeline-redis",
+    "site": "HomeTimelineService/HomeTimelineService.cpp:37"
+   },
+   {
+    "service_dir": "PostStorageSerivce",
+    "host_key": "post-storage-memcached",
+    "site": "PostStorageSerivce/PostStorageService.cpp:44 (via init_memcached_client_pool)"
+   },
+   {
+    "service_dir": "PostStorageSerivce",
+    "host_key": "post-storage-mongodb",
+    "site": "PostStorageSerivce/PostStorageService.cpp:45 (via init_mongodb_client_pool)"
+   },
+   {
+    "service_dir": "SocialGraphService",
+    "host_key": "social-graph-mongodb",
+    "site": "SocialGraphService/SocialGraphService.cpp:40 (via init_mongodb_client_pool)"
+   },
+   {
+    "service_dir": "SocialGraphService",
+    "host_key": "social-graph-redis",
+    "site": "SocialGraphService/SocialGraphService.cpp:34"
+   },
+   {
+    "service_dir": "UrlShortenService",
+    "host_key": "url-shorten-memcached",
+    "site": "UrlShortenService/UrlShortenService.cpp:47 (via init_memcached_client_pool)"
+   },
+   {
+    "service_dir": "UrlShortenService",
+    "host_key": "url-shorten-mongodb",
+    "site": "UrlShortenService/UrlShortenService.cpp:48 (via init_mongodb_client_pool)"
+   },
+   {
+    "service_dir": "UserMentionService",
+    "host_key": "user-memcached",
+    "site": "UserMentionService/UserMentionService.cpp:47 (via init_memcached_client_pool)"
+   },
+   {
+    "service_dir": "UserMentionService",
+    "host_key": "user-mongodb",
+    "site": "UserMentionService/UserMentionService.cpp:48 (via init_mongodb_client_pool)"
+   },
+   {
+    "service_dir": "UserService",
+    "host_key": "user-memcached",
+    "site": "UserService/UserService.cpp:43 (via init_memcached_client_pool)"
+   },
+   {
+    "service_dir": "UserService",
+    "host_key": "user-mongodb",
+    "site": "UserService/UserService.cpp:45 (via init_mongodb_client_pool)"
+   },
+   {
+    "service_dir": "UserTimelineService",
+    "host_key": "user-timeline-mongodb",
+    "site": "UserTimelineService/UserTimelineService.cpp:45 (via init_mongodb_client_pool)"
+   },
+   {
+    "service_dir": "UserTimelineService",
+    "host_key": "user-timeline-redis",
+    "site": "UserTimelineService/UserTimelineService.cpp:39"
+   },
+   {
+    "service_dir": "WriteHomeTimelineService",
+    "host_key": "home-timeline-redis",
+    "site": "WriteHomeTimelineService/WriteHomeTimelineService.cpp:170"
+   },
+   {
+    "service_dir": "WriteHomeTimelineService",
+    "host_key": "write-home-timeline-rabbitmq",
+    "site": "WriteHomeTimelineService/WriteHomeTimelineService.cpp:166"
+   }
+  ],
+  "docker_compose_services": [
+   "compose-post-redis",
+   "compose-post-service",
+   "home-timeline-redis",
+   "home-timeline-service",
+   "jaeger",
+   "media-frontend",
+   "media-memcached",
+   "media-mongodb",
+   "media-service",
+   "nginx-thrift",
+   "post-storage-memcached",
+   "post-storage-mongodb",
+   "post-storage-service",
+   "social-graph-mongodb",
+   "social-graph-redis",
+   "social-graph-service",
+   "text-service",
+   "unique-id-service",
+   "url-shorten-memcached",
+   "url-shorten-mongodb",
+   "url-shorten-service",
+   "user-memcached",
+   "user-mention-service",
+   "user-mongodb",
+   "user-service",
+   "user-timeline-mongodb",
+   "user-timeline-redis",
+   "user-timeline-service",
+   "write-home-timeline-rabbitmq",
+   "write-home-timeline-service"
+  ],
+  "kaggle_rpc_suffix_missing_in_src": [
+   "/wrk2-api/post/compose",
+   "/wrk2-api/home-timeline/read",
+   "/wrk2-api/user-timeline/read"
+  ],
+  "kaggle_node_missing_in_src_and_compose": []
+ },
+ "oldest": {
+  "commit": "c3d3b3a29b1f324121b8f2b7771938ee14e95152",
+  "edges": [
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hset",
+    "site": "ComposePostService/ComposePostHandler.h:132"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hincrby",
+    "site": "ComposePostService/ComposePostHandler.h:134"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "expire",
+    "site": "ComposePostService/ComposePostHandler.h:136"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "ComposePostService/ComposePostHandler.h:137"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hset",
+    "site": "ComposePostService/ComposePostHandler.h:182"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hincrby",
+    "site": "ComposePostService/ComposePostHandler.h:183"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "expire",
+    "site": "ComposePostService/ComposePostHandler.h:185"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "ComposePostService/ComposePostHandler.h:186"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hset",
+    "site": "ComposePostService/ComposePostHandler.h:241"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hincrby",
+    "site": "ComposePostService/ComposePostHandler.h:243"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "expire",
+    "site": "ComposePostService/ComposePostHandler.h:245"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "ComposePostService/ComposePostHandler.h:246"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hset",
+    "site": "ComposePostService/ComposePostHandler.h:292"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hset",
+    "site": "ComposePostService/ComposePostHandler.h:294"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hincrby",
+    "site": "ComposePostService/ComposePostHandler.h:296"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "expire",
+    "site": "ComposePostService/ComposePostHandler.h:298"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "ComposePostService/ComposePostHandler.h:299"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hset",
+    "site": "ComposePostService/ComposePostHandler.h:355"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hincrby",
+    "site": "ComposePostService/ComposePostHandler.h:356"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "expire",
+    "site": "ComposePostService/ComposePostHandler.h:358"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "ComposePostService/ComposePostHandler.h:359"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hset",
+    "site": "ComposePostService/ComposePostHandler.h:414"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hincrby",
+    "site": "ComposePostService/ComposePostHandler.h:416"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "expire",
+    "site": "ComposePostService/ComposePostHandler.h:418"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "ComposePostService/ComposePostHandler.h:419"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hget",
+    "site": "ComposePostService/ComposePostHandler.h:452"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hget",
+    "site": "ComposePostService/ComposePostHandler.h:453"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hget",
+    "site": "ComposePostService/ComposePostHandler.h:454"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hget",
+    "site": "ComposePostService/ComposePostHandler.h:455"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hget",
+    "site": "ComposePostService/ComposePostHandler.h:457"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hget",
+    "site": "ComposePostService/ComposePostHandler.h:458"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "hget",
+    "site": "ComposePostService/ComposePostHandler.h:460"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "ComposePostService/ComposePostHandler.h:462"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "PostStorageServiceClient",
+    "method": "StorePost",
+    "site": "ComposePostService/ComposePostHandler.h:602"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "UserTimelineServiceClient",
+    "method": "WriteUserTimeline",
+    "site": "ComposePostService/ComposePostHandler.h:631"
+   },
+   {
+    "caller": "ComposePostService",
+    "callee": "RabbitmqClient",
+    "method": "BasicPublish",
+    "site": "ComposePostService/ComposePostHandler.h:682"
+   },
+   {
+    "caller": "HomeTimelineService",
+    "callee": "RedisClient",
+    "method": "zrevrange",
+    "site": "HomeTimelineService/HomeTimelineHandler.h:73"
+   },
+   {
+    "caller": "HomeTimelineService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "HomeTimelineService/HomeTimelineHandler.h:75"
+   },
+   {
+    "caller": "HomeTimelineService",
+    "callee": "PostStorageServiceClient",
+    "method": "ReadPosts",
+    "site": "HomeTimelineService/HomeTimelineHandler.h:101"
+   },
+   {
+    "caller": "MediaService",
+    "callee": "ComposePostServiceClient",
+    "method": "UploadMedia",
+    "site": "MediaService/MediaHandler.h:90"
+   },
+   {
+    "caller": "PostStorageSerivce",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "PostStorageSerivce/PostStorageHandler.h:62"
+   },
+   {
+    "caller": "PostStorageSerivce",
+    "callee": "memcached",
+    "method": "memcached_pool_pop",
+    "site": "PostStorageSerivce/PostStorageHandler.h:187"
+   },
+   {
+    "caller": "PostStorageSerivce",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "PostStorageSerivce/PostStorageHandler.h:248"
+   },
+   {
+    "caller": "PostStorageSerivce",
+    "callee": "memcached",
+    "method": "memcached_pool_pop",
+    "site": "PostStorageSerivce/PostStorageHandler.h:336"
+   },
+   {
+    "caller": "PostStorageSerivce",
+    "callee": "memcached",
+    "method": "memcached_pool_pop",
+    "site": "PostStorageSerivce/PostStorageHandler.h:397"
+   },
+   {
+    "caller": "PostStorageSerivce",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "PostStorageSerivce/PostStorageHandler.h:500"
+   },
+   {
+    "caller": "PostStorageSerivce",
+    "callee": "memcached",
+    "method": "memcached_pool_pop",
+    "site": "PostStorageSerivce/PostStorageHandler.h:597"
+   },
+   {
+    "caller": "PostStorageSerivce",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "PostStorageSerivce/PostStorageService.cpp:50"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "SocialGraphService/SocialGraphHandler.h:87"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "SocialGraphService/SocialGraphHandler.h:163"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "SocialGraphService/SocialGraphHandler.h:286"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "SocialGraphService/SocialGraphHandler.h:340"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "SocialGraphService/SocialGraphHandler.h:492"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "SocialGraphService/SocialGraphHandler.h:625"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "SocialGraphService/SocialGraphHandler.h:724"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zcard",
+    "site": "SocialGraphService/SocialGraphHandler.h:232"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zcard",
+    "site": "SocialGraphService/SocialGraphHandler.h:234"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "SocialGraphService/SocialGraphHandler.h:236"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zadd",
+    "site": "SocialGraphService/SocialGraphHandler.h:245"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zadd",
+    "site": "SocialGraphService/SocialGraphHandler.h:251"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "SocialGraphService/SocialGraphHandler.h:253"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zcard",
+    "site": "SocialGraphService/SocialGraphHandler.h:405"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zcard",
+    "site": "SocialGraphService/SocialGraphHandler.h:407"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "SocialGraphService/SocialGraphHandler.h:409"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zrem",
+    "site": "SocialGraphService/SocialGraphHandler.h:416"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zrem",
+    "site": "SocialGraphService/SocialGraphHandler.h:421"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "SocialGraphService/SocialGraphHandler.h:423"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zcard",
+    "site": "SocialGraphService/SocialGraphHandler.h:465"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "SocialGraphService/SocialGraphHandler.h:467"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zrange",
+    "site": "SocialGraphService/SocialGraphHandler.h:472"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "SocialGraphService/SocialGraphHandler.h:473"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zadd",
+    "site": "SocialGraphService/SocialGraphHandler.h:560"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "SocialGraphService/SocialGraphHandler.h:561"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zcard",
+    "site": "SocialGraphService/SocialGraphHandler.h:599"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "SocialGraphService/SocialGraphHandler.h:601"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zrange",
+    "site": "SocialGraphService/SocialGraphHandler.h:606"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "SocialGraphService/SocialGraphHandler.h:607"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "zadd",
+    "site": "SocialGraphService/SocialGraphHandler.h:701"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "SocialGraphService/SocialGraphHandler.h:702"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "UserServiceClient",
+    "method": "GetUserId",
+    "site": "SocialGraphService/SocialGraphHandler.h:797"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "UserServiceClient",
+    "method": "GetUserId",
+    "site": "SocialGraphService/SocialGraphHandler.h:819"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "UserServiceClient",
+    "method": "GetUserId",
+    "site": "SocialGraphService/SocialGraphHandler.h:875"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "UserServiceClient",
+    "method": "GetUserId",
+    "site": "SocialGraphService/SocialGraphHandler.h:897"
+   },
+   {
+    "caller": "SocialGraphService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "SocialGraphService/SocialGraphService.cpp:50"
+   },
+   {
+    "caller": "TextService",
+    "callee": "UrlShortenServiceClient",
+    "method": "UploadUrls",
+    "site": "TextService/TextHandler.h:93"
+   },
+   {
+    "caller": "TextService",
+    "callee": "UserMentionServiceClient",
+    "method": "UploadUserMentions",
+    "site": "TextService/TextHandler.h:116"
+   },
+   {
+    "caller": "TextService",
+    "callee": "ComposePostServiceClient",
+    "method": "UploadText",
+    "site": "TextService/TextHandler.h:164"
+   },
+   {
+    "caller": "UniqueIdService",
+    "callee": "ComposePostServiceClient",
+    "method": "UploadUniqueId",
+    "site": "UniqueIdService/UniqueIdHandler.h:134"
+   },
+   {
+    "caller": "UrlShortenService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UrlShortenService/UrlShortenHandler.h:101"
+   },
+   {
+    "caller": "UrlShortenService",
+    "callee": "ComposePostServiceClient",
+    "method": "UploadUrls",
+    "site": "UrlShortenService/UrlShortenHandler.h:164"
+   },
+   {
+    "caller": "UrlShortenService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UrlShortenService/UrlShortenService.cpp:53"
+   },
+   {
+    "caller": "UserMentionService",
+    "callee": "memcached",
+    "method": "memcached_pool_pop",
+    "site": "UserMentionService/UserMentionHandler.h:70"
+   },
+   {
+    "caller": "UserMentionService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UserMentionService/UserMentionHandler.h:146"
+   },
+   {
+    "caller": "UserMentionService",
+    "callee": "ComposePostServiceClient",
+    "method": "UploadUserMentions",
+    "site": "UserMentionService/UserMentionHandler.h:232"
+   },
+   {
+    "caller": "UserService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UserService/UserHandler.h:167"
+   },
+   {
+    "caller": "UserService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UserService/UserHandler.h:317"
+   },
+   {
+    "caller": "UserService",
+    "callee": "memcached",
+    "method": "memcached_pool_pop",
+    "site": "UserService/UserHandler.h:434"
+   },
+   {
+    "caller": "UserService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UserService/UserHandler.h:472"
+   },
+   {
+    "caller": "UserService",
+    "callee": "memcached",
+    "method": "memcached_pool_pop",
+    "site": "UserService/UserHandler.h:570"
+   },
+   {
+    "caller": "UserService",
+    "callee": "memcached",
+    "method": "memcached_pool_pop",
+    "site": "UserService/UserHandler.h:663"
+   },
+   {
+    "caller": "UserService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UserService/UserHandler.h:707"
+   },
+   {
+    "caller": "UserService",
+    "callee": "memcached",
+    "method": "memcached_pool_pop",
+    "site": "UserService/UserHandler.h:824"
+   },
+   {
+    "caller": "UserService",
+    "callee": "memcached",
+    "method": "memcached_pool_pop",
+    "site": "UserService/UserHandler.h:870"
+   },
+   {
+    "caller": "UserService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UserService/UserHandler.h:906"
+   },
+   {
+    "caller": "UserService",
+    "callee": "memcached",
+    "method": "memcached_pool_pop",
+    "site": "UserService/UserHandler.h:981"
+   },
+   {
+    "caller": "UserService",
+    "callee": "SocialGraphServiceClient",
+    "method": "InsertUser",
+    "site": "UserService/UserHandler.h:254"
+   },
+   {
+    "caller": "UserService",
+    "callee": "SocialGraphServiceClient",
+    "method": "InsertUser",
+    "site": "UserService/UserHandler.h:403"
+   },
+   {
+    "caller": "UserService",
+    "callee": "ComposePostServiceClient",
+    "method": "UploadCreator",
+    "site": "UserService/UserHandler.h:560"
+   },
+   {
+    "caller": "UserService",
+    "callee": "ComposePostServiceClient",
+    "method": "UploadCreator",
+    "site": "UserService/UserHandler.h:629"
+   },
+   {
+    "caller": "UserService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UserService/UserService.cpp:64"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UserTimelineService/UserTimelineHandler.h:67"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UserTimelineService/UserTimelineHandler.h:245"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "RedisClient",
+    "method": "zcard",
+    "site": "UserTimelineService/UserTimelineHandler.h:172"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "UserTimelineService/UserTimelineHandler.h:173"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "RedisClient",
+    "method": "zadd",
+    "site": "UserTimelineService/UserTimelineHandler.h:180"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "UserTimelineService/UserTimelineHandler.h:181"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "RedisClient",
+    "method": "zrevrange",
+    "site": "UserTimelineService/UserTimelineHandler.h:220"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "RedisClient",
+    "method": "commit",
+    "site": "UserTimelineService/UserTimelineHandler.h:222"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "PostStorageServiceClient",
+    "method": "ReadPosts",
+    "site": "UserTimelineService/UserTimelineHandler.h:326"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "RedisClient",
+    "method": "del",
+    "site": "UserTimelineService/UserTimelineHandler.h:351"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "RedisClient",
+    "method": "zadd",
+    "site": "UserTimelineService/UserTimelineHandler.h:353"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "RedisClient",
+    "method": "commit",
+    "site": "UserTimelineService/UserTimelineHandler.h:355"
+   },
+   {
+    "caller": "UserTimelineService",
+    "callee": "mongodb",
+    "method": "mongoc_client_pool_pop",
+    "site": "UserTimelineService/UserTimelineService.cpp:59"
+   },
+   {
+    "caller": "WriteHomeTimelineService",
+    "callee": "SocialGraphServiceClient",
+    "method": "GetFollowers",
+    "site": "WriteHomeTimelineService/WriteHomeTimelineService.cpp:70"
+   },
+   {
+    "caller": "WriteHomeTimelineService",
+    "callee": "RedisClient",
+    "method": "zadd",
+    "site": "WriteHomeTimelineService/WriteHomeTimelineService.cpp:101"
+   },
+   {
+    "caller": "WriteHomeTimelineService",
+    "callee": "RedisClient",
+    "method": "sync_commit",
+    "site": "WriteHomeTimelineService/WriteHomeTimelineService.cpp:104"
+   }
+  ],
+  "datastore_queue_host_keys": [
+   {
+    "service_dir": "ComposePostService",
+    "host_key": "compose-post-redis",
+    "site": "ComposePostService/ComposePostService.cpp:32"
+   },
+   {
+    "service_dir": "ComposePostService",
+    "host_key": "write-home-timeline-rabbitmq",
+    "site": "ComposePostService/ComposePostService.cpp:34"
+   },
+   {
+    "service_dir": "HomeTimelineService",
+    "host_key": "home-timeline-redis",
+    "site": "HomeTimelineService/HomeTimelineService.cpp:37"
+   },
+   {
+    "service_dir": "PostStorageSerivce",
+    "host_key": "post-storage-memcached",
+    "site": "PostStorageSerivce/PostStorageService.cpp:44 (via init_memcached_client_pool)"
+   },
+   {
+    "service_dir": "PostStorageSerivce",
+    "host_key": "post-storage-mongodb",
+    "site": "PostStorageSerivce/PostStorageService.cpp:45 (via init_mongodb_client_pool)"
+   },
+   {
+    "service_dir": "SocialGraphService",
+    "host_key": "social-graph-mongodb",
+    "site": "SocialGraphService/SocialGraphService.cpp:40 (via init_mongodb_client_pool)"
+   },
+   {
+    "service_dir": "SocialGraphService",
+    "host_key": "social-graph-redis",
+    "site": "SocialGraphService/SocialGraphService.cpp:34"
+   },
+   {
+    "service_dir": "UrlShortenService",
+    "host_key": "url-shorten-memcached",
+    "site": "UrlShortenService/UrlShortenService.cpp:47 (via init_memcached_client_pool)"
+   },
+   {
+    "service_dir": "UrlShortenService",
+    "host_key": "url-shorten-mongodb",
+    "site": "UrlShortenService/UrlShortenService.cpp:48 (via init_mongodb_client_pool)"
+   },
+   {
+    "service_dir": "UserMentionService",
+    "host_key": "user-memcached",
+    "site": "UserMentionService/UserMentionService.cpp:47 (via init_memcached_client_pool)"
+   },
+   {
+    "service_dir": "UserMentionService",
+    "host_key": "user-mongodb",
+    "site": "UserMentionService/UserMentionService.cpp:48 (via init_mongodb_client_pool)"
+   },
+   {
+    "service_dir": "UserService",
+    "host_key": "user-memcached",
+    "site": "UserService/UserService.cpp:43 (via init_memcached_client_pool)"
+   },
+   {
+    "service_dir": "UserService",
+    "host_key": "user-mongodb",
+    "site": "UserService/UserService.cpp:45 (via init_mongodb_client_pool)"
+   },
+   {
+    "service_dir": "UserTimelineService",
+    "host_key": "user-timeline-mongodb",
+    "site": "UserTimelineService/UserTimelineService.cpp:45 (via init_mongodb_client_pool)"
+   },
+   {
+    "service_dir": "UserTimelineService",
+    "host_key": "user-timeline-redis",
+    "site": "UserTimelineService/UserTimelineService.cpp:39"
+   },
+   {
+    "service_dir": "WriteHomeTimelineService",
+    "host_key": "home-timeline-redis",
+    "site": "WriteHomeTimelineService/WriteHomeTimelineService.cpp:170"
+   },
+   {
+    "service_dir": "WriteHomeTimelineService",
+    "host_key": "write-home-timeline-rabbitmq",
+    "site": "WriteHomeTimelineService/WriteHomeTimelineService.cpp:166"
+   }
+  ],
+  "docker_compose_services": [
+   "compose-post-redis",
+   "compose-post-service",
+   "home-timeline-redis",
+   "home-timeline-service",
+   "jaeger",
+   "media-frontend",
+   "media-memcached",
+   "media-mongodb",
+   "media-service",
+   "nginx-thrift",
+   "post-storage-memcached",
+   "post-storage-mongodb",
+   "post-storage-service",
+   "social-graph-mongodb",
+   "social-graph-redis",
+   "social-graph-service",
+   "text-service",
+   "unique-id-service",
+   "url-shorten-memcached",
+   "url-shorten-mongodb",
+   "url-shorten-service",
+   "user-memcached",
+   "user-mention-service",
+   "user-mongodb",
+   "user-service",
+   "user-timeline-mongodb",
+   "user-timeline-redis",
+   "user-timeline-service",
+   "write-home-timeline-rabbitmq",
+   "write-home-timeline-service"
+  ],
+  "kaggle_rpc_suffix_missing_in_src": [
+   "/wrk2-api/post/compose",
+   "/wrk2-api/home-timeline/read",
+   "/wrk2-api/user-timeline/read"
+  ],
+  "kaggle_node_missing_in_src_and_compose": []
+ },
+ "reference_vs_oldest": "identical (caller, callee, method) sets, host keys and docker-compose services; only line numbers differ",
+ "nginx_entry_edges": [
+  {
+   "endpoint": "/wrk2-api/post/compose",
+   "route": "socialNetwork/nginx-web-server/conf/nginx.conf:401",
+   "service": "media-service",
+   "method": "UploadMedia",
+   "site": "socialNetwork/nginx-web-server/lua-scripts/wrk2-api/post/compose.lua:71",
+   "also": [
+    "socialNetwork/nginx-web-server/lua-scripts/wrk2-api/post/compose.lua:74"
+   ],
+   "client_site": "socialNetwork/nginx-web-server/lua-scripts/wrk2-api/post/compose.lua:67"
+  },
+  {
+   "endpoint": "/wrk2-api/post/compose",
+   "route": "socialNetwork/nginx-web-server/conf/nginx.conf:401",
+   "service": "user-service",
+   "method": "UploadCreatorWithUserId",
+   "site": "socialNetwork/nginx-web-server/lua-scripts/wrk2-api/post/compose.lua:14",
+   "also": [],
+   "client_site": "socialNetwork/nginx-web-server/lua-scripts/wrk2-api/post/compose.lua:12"
+  },
+  {
+   "endpoint": "/wrk2-api/post/compose",
+   "route": "socialNetwork/nginx-web-server/conf/nginx.conf:401",
+   "service": "text-service",
+   "method": "UploadText",
+   "site": "socialNetwork/nginx-web-server/lua-scripts/wrk2-api/post/compose.lua:32",
+   "also": [],
+   "client_site": "socialNetwork/nginx-web-server/lua-scripts/wrk2-api/post/compose.lua:30"
+  },
+  {
+   "endpoint": "/wrk2-api/post/compose",
+   "route": "socialNetwork/nginx-web-server/conf/nginx.conf:401",
+   "service": "unique-id-service",
+   "method": "UploadUniqueId",
+   "site": "socialNetwork/nginx-web-server/lua-scripts/wrk2-api/post/compose.lua:50",
+   "also": [],
+   "client_site": "socialNetwork/nginx-web-server/lua-scripts/wrk2-api/post/compose.lua:48"
+  },
+  {
+   "endpoint": "/wrk2-api/home-timeline/read",
+   "route": "socialNetwork/nginx-web-server/conf/nginx.conf:387",
+   "service": "home-timeline-service",
+   "method": "ReadHomeTimeline",
+   "site": "socialNetwork/nginx-web-server/lua-scripts/wrk2-api/home-timeline/read.lua:76",
+   "also": [],
+   "client_site": "socialNetwork/nginx-web-server/lua-scripts/wrk2-api/home-timeline/read.lua:74"
+  },
+  {
+   "endpoint": "/wrk2-api/user-timeline/read",
+   "route": "socialNetwork/nginx-web-server/conf/nginx.conf:394",
+   "service": "user-timeline-service",
+   "method": "ReadUserTimeline",
+   "site": "socialNetwork/nginx-web-server/lua-scripts/wrk2-api/user-timeline/read.lua:75",
+   "also": [],
+   "client_site": "socialNetwork/nginx-web-server/lua-scripts/wrk2-api/user-timeline/read.lua:73"
+  }
+ ],
+ "nginx_entry_edges_c3d3b3a": "same six calls at the same lines; wrk2-api/post/compose.lua is byte-identical; the two read.lua files differ only by an added span:finish() line; the three nginx.conf locations have the same content at lines 303/310/317",
+ "nginx_files_bb2c8c1": {
+  "count": 34,
+  "method": "git ls-tree -r --name-only <commit> -- socialNetwork/nginx-web-server",
+  "files": [
+   "conf/nginx.conf",
+   "jaeger-config.json",
+   "lua-scripts/api/home-timeline/read.lua",
+   "lua-scripts/api/post/compose.lua",
+   "lua-scripts/api/user-timeline/read.lua",
+   "lua-scripts/api/user/follow.lua",
+   "lua-scripts/api/user/get_followee.lua",
+   "lua-scripts/api/user/get_follower.lua",
+   "lua-scripts/api/user/login.lua",
+   "lua-scripts/api/user/register.lua",
+   "lua-scripts/api/user/unfollow.lua",
+   "lua-scripts/wrk2-api/home-timeline/read.lua",
+   "lua-scripts/wrk2-api/post/compose.lua",
+   "lua-scripts/wrk2-api/user-timeline/read.lua",
+   "lua-scripts/wrk2-api/user/follow.lua",
+   "lua-scripts/wrk2-api/user/register.lua",
+   "lua-scripts/wrk2-api/user/unfollow.lua",
+   "pages/compose.html",
+   "pages/contact.html",
+   "pages/index.html",
+   "pages/jaeger-config.json",
+   "pages/javascript/button-click.js",
+   "pages/javascript/contact.js",
+   "pages/javascript/create-post.js",
+   "pages/javascript/default_user.js",
+   "pages/javascript/get-followee.js",
+   "pages/javascript/get-follower.js",
+   "pages/javascript/timeline.js",
+   "pages/main.html",
+   "pages/profile.html",
+   "pages/signup.html",
+   "pages/style/login.css",
+   "pages/style/main.css",
+   "pages/style/signup.css"
+  ],
+  "count_c3d3b3a": 20,
+  "note": "34 is the exact count. A chat summary on 2026-12-08 described pages/ as '9 html, 7 js, 3 css and jaeger-config.json'; pages/ has 6 html files, so summing that summary gave 37. The summary was wrong, not the count."
+ }
+}

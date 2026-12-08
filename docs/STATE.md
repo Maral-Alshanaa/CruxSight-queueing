@@ -1,6 +1,6 @@
 # STATE
 
-Date: 2026-12-03
+Date: 2026-12-08
 Phase: P0 in progress.
 
 Done:
@@ -16,6 +16,14 @@ Done:
 - docs/p0_file_inventory.json is the tracked copy of the inventory Amendment 1 cites
   (results/p0_audit/file_inventory.json, git-ignored), built while HEAD was at commit
   9235495 (before the amendment commit and tag).
+- Step 3d/3e schema selection and inspection (8 files, no statistics) and the draft
+  docs/p0_audit.md: commit 0b589e7.
+- 2026-12-08: Edge source found in DeathStarBench source (Amendment 2, drafted, not yet
+  committed or tagged). The nine rpc_map strings coexist in socialNetwork/src from
+  c3d3b3a (2019-05-14) through 44f7fbc (2021-03-16), reference commit bb2c8c1; all
+  rpc_map node names found; 27 of 30 RPC suffixes in src, the other 3 are nginx
+  locations. Edge lists at c3d3b3a and bb2c8c1 are identical apart from line numbers.
+  Evidence: docs/p0_dsb_edges.json (regex over source, not a compiler parse).
 
 Protocol status: FROZEN at annotated tag p0-protocol-v1 (commit
 ec6bc96ab8877c46b00dacee60406477ee81226e, tag object
@@ -45,12 +53,22 @@ Risks:
   page tokens; the crawl had simply not reached the end of a larger-than-expected
   dataset (raw_dataset/ added thousands of entries beyond processed_dataset/). See
   Amendment 1 for the confirmed file scope.
+- 2026-12-08: The rpc_map files hold no edge information (no caller/callee column);
+  the edge-direction risk above is replaced by the open items below (Amendment 2).
+- 2026-12-08: Not established: that the dataset was recorded on DeathStarBench
+  c3d3b3a..44f7fbc; compose node count (28 in the GAMMA paper vs 30 in the rpc_map
+  after merging its first 3 rows); the mapping of rpc_map rows to call-tree positions;
+  UploadUserWithUserId (rpc_map) vs UploadCreatorWithUserId (Lua), unexplained.
+- 2026-12-08: Edges are code-level call sites, not per-request invocations; the
+  compose-post -> write-home-timeline edge is an asynchronous RabbitMQ publish (P1
+  decision). If Step 5 cannot map rpc_map rows onto the graph consistently, Step 4
+  stays blocked (STOP RULE).
 
 Inputs for next step:
-- P0 scope is now confirmed (556 CSV files, compose/home/user, Amendment 1). Next is
-  Step 3d/3e: file selection for schema inspection under PROTOCOL 8.1, reading data
-  with streaming/chunked access rather than full local download, given memory
-  constraints; then synthetic calibration (section 8). Generator config is committed
-  before the 200-run calibration (PROTOCOL section 8). Thresholds are used as frozen at
-  p0-protocol-v1. Until calibration passes, real data access is limited by PROTOCOL 8.1
-  (rpc_map files: column names listed first).
+- Amendment 2 needs review, commit and tag before it is relied on.
+- Next input: Step 5 row-to-tree mapping, i.e. map each rpc_map row (compose 32, home 9,
+  user 11 lines) onto a position in the per-request-type graph built from
+  docs/p0_dsb_edges.json.
+- Synthetic calibration (PROTOCOL section 8) is still pending. Generator config is
+  committed before the 200-run calibration. Thresholds are used as frozen at
+  p0-protocol-v1. Until calibration passes, real data access is limited by PROTOCOL 8.1.

@@ -237,3 +237,71 @@ additional measurement that would resolve it; wait for a decision before continu
   meta-data mapping files) are excluded from that count.
 - This amendment does not change any threshold, test, or decision rule in sections
   1-9; it only fixes the file scope and corrects the retracted assumption.
+
+### Amendment 2 (2026-12-08): edge source
+
+- The <request_type>_ms_rpc_map.csv files hold no edge information. They are
+  position-indexed node lists: two fields per line, no header, no caller/callee column.
+  The files were downloaded on 2026-12-07 (temp folder timestamp 20261207T140357Z) and
+  read in full afterwards. This supersedes the provisional edge-source statement in
+  section 2.
+- Deviation from section 8.1: reading the rpc_map files in full deviates from the
+  literal text of section 8.1, which says: "Exception: call-graph mapping files
+  (<request_type>_ms_rpc_map.csv) may be read in full, but only after their column
+  names have been listed and shown to contain no latency or label columns. If that
+  cannot be shown, they stay under the strict rule and Step 4 is blocked (section 2)."
+  The 8.1 condition could not be checked because the files have no header row, so no
+  column names could be listed. Reading in full was instructed in the project chat by
+  the assistant, on a reading of the 8.1 exception as unconditional, which the quoted
+  text does not support; the task was then run at the user's direction. The content
+  turned out to be node names only, with no latency or label values.
+- Consequence under the literal text of section 8.1: the second sentence of the
+  quoted exception says that if the condition cannot be shown, Step 4 is blocked. This
+  amendment does not lift that block. Step 4 stays blocked in any case until the
+  synthetic calibration passes (section 8.1) and the Step 5 mapping succeeds; whether
+  the block is then considered resolved is decided at that point and recorded as a
+  further amendment.
+- Edge source for Steps 4-5: call sites in github.com/delimitrou/DeathStarBench,
+  socialNetwork/src plus the nginx-web-server Lua entry scripts
+  (lua-scripts/wrk2-api/), at commits c3d3b3a29b1f324121b8f2b7771938ee14e95152 ..
+  44f7fbcb452ea001e1dfe94bc2c930cba8d2fd8b (socialNetwork/src unchanged from
+  bb2c8c1 through 44f7fbc), reference commit
+  bb2c8c1b07e60f66926b0a179b304816a0f7ba5c. Provenance label: "source-code-derived;
+  version identity with the dataset unconfirmed". The extracted edges, host keys and
+  their provenance are in docs/p0_dsb_edges.json (regex over source, not a compiler
+  parse).
+- Acceptance criterion, fixed before the version search (stated in the project chat
+  before the version search; not recorded in the repository until this amendment): a
+  commit range exists in which all nine strings below coexist in socialNetwork/src,
+  and every node name and RPC suffix in the three rpc_map files is found in that
+  source. It was met. The nine strings are UploadMedia, UploadText, UploadUniqueId,
+  UploadUrls, UploadUserMentions, UploadCreator, FanoutHomeTimelines, RedisHashSet
+  and compose-post-redis; all are added in c3d3b3a and removed in 45b9e51 (2021-04-16).
+  All rpc_map node names are found in socialNetwork/src or
+  socialNetwork/docker-compose.yml. 27 of 30 RPC suffixes are found in
+  socialNetwork/src; the other 3 (/wrk2-api/post/compose,
+  /wrk2-api/home-timeline/read, /wrk2-api/user-timeline/read) are nginx HTTP
+  endpoints, found as locations in socialNetwork/nginx-web-server/conf/nginx.conf
+  (lines 387, 394 and 401 at bb2c8c1). These 3 suffixes are satisfied by nginx.conf,
+  not by socialNetwork/src.
+- Not established:
+  - that the dataset was recorded on this DeathStarBench version;
+  - the compose node count, 28 in the GAMMA paper vs 30 in compose_ms_rpc_map.csv
+    after merging its first 3 rows;
+  - the mapping of rpc_map rows to positions in the call tree;
+  - the name mismatch UploadUserWithUserId (rpc_map) vs UploadCreatorWithUserId (Lua
+    entry script, wrk2-api/post/compose.lua:14), unexplained.
+- Edges are code-level call sites (capability), not per-request invocations. The
+  per-request-type graph is built in Step 5. compose-post-service ->
+  write-home-timeline-service is a RabbitMQ publish (asynchronous); how the model
+  treats it is a P1 decision.
+- The caller -> callee table at bb2c8c1 contains both user-service ->
+  social-graph-service (InsertUser, UserService/UserHandler.h:254 and :404) and
+  social-graph-service -> user-service (GetUserId, SocialGraphService/
+  SocialGraphHandler.h:803, :825, :881 and :903), so the capability graph has a
+  2-cycle between user-service and social-graph-service. This makes no claim about
+  per-request trees.
+- If Step 5 cannot map the rpc_map rows onto this graph consistently, Step 4 stays
+  blocked and the STOP RULE applies.
+- This amendment does not change any threshold, test, or decision rule in sections
+  1-9.
