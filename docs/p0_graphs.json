@@ -1,8 +1,8 @@
 {
  "provenance": {
-  "git_sha": "4de70f23927c51cf77e02b7c299ed2529d21bd8b",
-  "git_dirty": true,
-  "timestamp_utc": "2026-12-08T11:35:27Z",
+  "git_sha": "4c444d5064d68cab9b487f5852068084ef5a082b",
+  "git_dirty": false,
+  "timestamp_utc": "2026-12-08T11:58:50Z",
   "protocol_tag": "p0-protocol-v1-amend3",
   "seed": null,
   "config": {
