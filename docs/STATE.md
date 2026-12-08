@@ -75,11 +75,14 @@ Risks:
 - 2026-12-08: Synthetic calibration failed its pass criterion. Under the frozen
   protocol, real-data access stays limited by PROTOCOL 8.1 and Step 4 cannot run.
 
+- 2026-12-08: User decision (option 1): Amendment 3 makes one dataset-level verdict
+  the primary estimand, written after the failed calibration; it is tested by a
+  one-shot 200-run recalibration. If that fails, P0 closes with the STOP RULE outcome.
+
 Inputs for next step:
-- Decision needed from the user on how P0 proceeds after the failed calibration
-  (inclusive 0.860, exclusive 0.715; docs/p0_audit.md). No threshold was changed and
-  no change is proposed here.
-- Not started after the failure (per the 2026-12-08 instruction): Step 5 row-to-tree
-  mapping, Step 4 on real data, Step 6 RCAEval feasibility, Step 7 close-out.
-- Amendment 2 is committed and tagged (p0-protocol-v1-amend2, commit 2bbd296). Step 4
-  stays blocked until calibration passes and the Step 5 mapping succeeds.
+- Amendment 3 (dataset-level verdict) appended; to be committed and tagged
+  p0-protocol-v1-amend3 and pushed before the recalibration.
+- Next: freeze experiments/p0_recalibration_config.json (seed family [1, run_index]),
+  implement the dataset-level rule, run the 200-run recalibration once.
+- Then Step 5 row-to-tree mapping; Step 4 on real data only if the recalibration
+  passes; Step 6 RCAEval feasibility; Step 7 close-out.

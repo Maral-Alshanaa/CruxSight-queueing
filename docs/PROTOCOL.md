@@ -305,3 +305,38 @@ additional measurement that would resolve it; wait for a decision before continu
   blocked and the STOP RULE applies.
 - This amendment does not change any threshold, test, or decision rule in sections
   1-9.
+
+### Amendment 3 (2026-12-08): dataset-level verdict
+
+- Record: the section 8 synthetic calibration (config commit
+  616392f4220c22e3b7a162c7b0a5cea86b5f4122, results commit 2c1dce9) failed its pass
+  criterion: correct-verdict rate 0.860 for inclusive truth and 0.715 for exclusive
+  truth (results/p0_calibration/calibration.json). That result stays on record.
+- This amendment was written AFTER seeing those results. Reason: a per-node rate of
+  0.95 is unreachable for the current test battery. Under the section 7 rule without
+  test (a), the correct rate is bounded by the weaker of tests (b) and (c) (0.753 for
+  inclusive truth, 0.811 for exclusive truth), while wrong-direction node verdicts were
+  0 of 906 (inclusive truth) and 1 of 875 (exclusive truth).
+- New primary estimand: ONE latency-semantics verdict for the dataset, pooling the
+  decisive per-node verdicts (section 7, unchanged) of all non-leaf nodes of all
+  request types. Assumption, stated as unverified: all latency columns share one
+  semantics because they come from the same instrumentation.
+- Rule: k = number of non-leaf nodes with a decisive (inclusive or exclusive) verdict;
+  s = inclusive share among them. Dataset verdict inclusive if k >= 3 and s >= 0.8;
+  exclusive if k >= 3 and s <= 0.2; otherwise inconclusive. Per-node and
+  per-request-type verdicts are exploratory.
+- Recalibration pass criterion: 200 new runs with generator settings identical to
+  config commit 616392f except the generation seed family
+  (numpy default_rng([1, run_index]) instead of [0, run_index]); the bootstrap seed
+  stays 0 (section 1.2). Each run yields one run-level verdict by the rule above. Pass
+  requires a run-level correct rate >= 0.95 separately for inclusive and exclusive
+  truth (inconclusive counts as not correct) AND at most 1 wrong-direction run verdict
+  per truth type.
+- One shot: if the recalibration fails, no further rule or threshold change is made in
+  P0, and P0 closes with the STOP RULE outcome: latency semantics unknown; P1 carries
+  both semantics; additional measurement: ask the dataset authors for the definition
+  of latency_i.
+- The section 7 STOP RULE for more than 50% inconclusive non-leaf nodes is replaced by
+  this rule for the primary verdict. Section 4.1 stays in force. If on real data
+  k < 3, the dataset verdict is inconclusive and the STOP RULE applies.
+- No threshold in sections 3-5 changes.
