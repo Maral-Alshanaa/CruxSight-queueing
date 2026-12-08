@@ -1,0 +1,1566 @@
+{
+ "provenance": {
+  "git_sha": "4de70f23927c51cf77e02b7c299ed2529d21bd8b",
+  "git_dirty": true,
+  "timestamp_utc": "2026-12-08T11:35:27Z",
+  "protocol_tag": "p0-protocol-v1-amend3",
+  "seed": null,
+  "config": {
+   "script": "experiments/p0_step5_graphs.py",
+   "assumptions": {
+    "A0": "Rows 0..m whose node is the root node and which form a non-branching chain are merged into latency_0; later rows map to latency_1.. in file order (dataset description, Kaggle page of gagansomashekar/microservices-bottleneck-detection-dataset, as read 2026-12-07).",
+    "A1": "Breadth-first row order: rows are listed level by level, and children appear grouped in the order of their parents (not documented; inferred).",
+    "A2": "A parent instance has at most one child row with the same (operation, node) (not documented; inferred)."
+   }
+  },
+  "data_fingerprint": {
+   "sha256": {
+    "docs/p0_dsb_edges.json": "fe117a5f1c9f599ff958569fba06b5c472c2a3869e33e994b8144059eac83443",
+    "compose_ms_rpc_map.csv": "fde21aac8f4d6211617a7a7b74d9ca616154052a180973147d7a40e63ff3a798",
+    "home_ms_rpc_map.csv": "f2280ac04b7c64c2dec347af1c4a8857aedeae176ae3435aa1e0a12b35db256a",
+    "user_ms_rpc_map.csv": "60bd4785c7a69924a9122e1b6434dacacb584456a95dfd3be81c59152340c1b0"
+   },
+   "rpc_map_source": "Kaggle gagansomashekar/microservices-bottleneck-detection-dataset, meta-data/meta-data/<type>_ms_rpc_map.csv, downloaded 2026-12-08 to a scratch folder outside the repository"
+  },
+  "script_sha256": "c41cb222c120ba5d8d894ef0df856cc5f7fb072c99b52c042dc899a802d37383",
+  "git_dirty_note": "dirty because this script and its output were not yet committed; both are committed together"
+ },
+ "assumptions": {
+  "A0": "Rows 0..m whose node is the root node and which form a non-branching chain are merged into latency_0; later rows map to latency_1.. in file order (dataset description, Kaggle page of gagansomashekar/microservices-bottleneck-detection-dataset, as read 2026-12-07).",
+  "A1": "Breadth-first row order: rows are listed level by level, and children appear grouped in the order of their parents (not documented; inferred).",
+  "A2": "A parent instance has at most one child row with the same (operation, node) (not documented; inferred)."
+ },
+ "edge_direction": "parent -> child = caller -> callee, from code call sites (docs/p0_dsb_edges.json); provenance 'source-code-derived; version identity with the dataset unconfirmed'",
+ "request_types": {
+  "compose": {
+   "n_rows": 32,
+   "merged_root_rows": [
+    0,
+    1,
+    2
+   ],
+   "n_nodes": 30,
+   "nodes": [
+    {
+     "latency_index": 0,
+     "node": "nginx-thrift",
+     "rows": [
+      0,
+      1,
+      2
+     ],
+     "spans": [
+      "nginx-web-server_/wrk2-api/post/compose",
+      "nginx-web-server_/wrk2-api/post/compose",
+      "nginx-web-server_ComposePost"
+     ]
+    },
+    {
+     "latency_index": 1,
+     "node": "media-service",
+     "rows": [
+      3
+     ],
+     "spans": [
+      "media-service_UploadMedia"
+     ]
+    },
+    {
+     "latency_index": 2,
+     "node": "text-service",
+     "rows": [
+      4
+     ],
+     "spans": [
+      "text-service_UploadText"
+     ]
+    },
+    {
+     "latency_index": 3,
+     "node": "unique-id-service",
+     "rows": [
+      5
+     ],
+     "spans": [
+      "unique-id-service_UploadUniqueId"
+     ]
+    },
+    {
+     "latency_index": 4,
+     "node": "user-service",
+     "rows": [
+      6
+     ],
+     "spans": [
+      "user-service_UploadUserWithUserId"
+     ]
+    },
+    {
+     "latency_index": 5,
+     "node": "compose-post-service",
+     "rows": [
+      7
+     ],
+     "spans": [
+      "compose-post-service_UploadMedia"
+     ]
+    },
+    {
+     "latency_index": 6,
+     "node": "compose-post-service",
+     "rows": [
+      8
+     ],
+     "spans": [
+      "compose-post-service_UploadText"
+     ]
+    },
+    {
+     "latency_index": 7,
+     "node": "url-shorten-service",
+     "rows": [
+      9
+     ],
+     "spans": [
+      "url-shorten-service_UploadUrls"
+     ]
+    },
+    {
+     "latency_index": 8,
+     "node": "user-mention-service",
+     "rows": [
+      10
+     ],
+     "spans": [
+      "user-mention-service_UploadUserMentions"
+     ]
+    },
+    {
+     "latency_index": 9,
+     "node": "compose-post-service",
+     "rows": [
+      11
+     ],
+     "spans": [
+      "compose-post-service_UploadUniqueId"
+     ]
+    },
+    {
+     "latency_index": 10,
+     "node": "compose-post-service",
+     "rows": [
+      12
+     ],
+     "spans": [
+      "compose-post-service_UploadCreator"
+     ]
+    },
+    {
+     "latency_index": 11,
+     "node": "compose-post-redis",
+     "rows": [
+      13
+     ],
+     "spans": [
+      "compose-post-service_RedisHashSet"
+     ]
+    },
+    {
+     "latency_index": 12,
+     "node": "compose-post-redis",
+     "rows": [
+      14
+     ],
+     "spans": [
+      "compose-post-service_RedisHashSet"
+     ]
+    },
+    {
+     "latency_index": 13,
+     "node": "post-storage-service",
+     "rows": [
+      15
+     ],
+     "spans": [
+      "post-storage-service_StorePost"
+     ]
+    },
+    {
+     "latency_index": 14,
+     "node": "user-timeline-service",
+     "rows": [
+      16
+     ],
+     "spans": [
+      "user-timeline-service_WriteUserTimeline"
+     ]
+    },
+    {
+     "latency_index": 15,
+     "node": "write-home-timeline-service",
+     "rows": [
+      17
+     ],
+     "spans": [
+      "write-home-timeline-service_FanoutHomeTimelines"
+     ]
+    },
+    {
+     "latency_index": 16,
+     "node": "compose-post-service",
+     "rows": [
+      18
+     ],
+     "spans": [
+      "compose-post-service_UploadUrls"
+     ]
+    },
+    {
+     "latency_index": 17,
+     "node": "compose-post-service",
+     "rows": [
+      19
+     ],
+     "spans": [
+      "compose-post-service_UploadUserMentions"
+     ]
+    },
+    {
+     "latency_index": 18,
+     "node": "compose-post-redis",
+     "rows": [
+      20
+     ],
+     "spans": [
+      "compose-post-service_RedisHashSet"
+     ]
+    },
+    {
+     "latency_index": 19,
+     "node": "compose-post-redis",
+     "rows": [
+      21
+     ],
+     "spans": [
+      "compose-post-service_RedisHashSet"
+     ]
+    },
+    {
+     "latency_index": 20,
+     "node": "post-storage-mongodb",
+     "rows": [
+      22
+     ],
+     "spans": [
+      "post-storage-service_MongoInsertPost"
+     ]
+    },
+    {
+     "latency_index": 21,
+     "node": "user-timeline-mongodb",
+     "rows": [
+      23
+     ],
+     "spans": [
+      "user-timeline-service_MongoInsert"
+     ]
+    },
+    {
+     "latency_index": 22,
+     "node": "user-timeline-redis",
+     "rows": [
+      24
+     ],
+     "spans": [
+      "user-timeline-service_RedisUpdate"
+     ]
+    },
+    {
+     "latency_index": 23,
+     "node": "social-graph-service",
+     "rows": [
+      25
+     ],
+     "spans": [
+      "social-graph-service_GetFollowers"
+     ]
+    },
+    {
+     "latency_index": 24,
+     "node": "home-timeline-redis",
+     "rows": [
+      26
+     ],
+     "spans": [
+      "write-home-timeline-service_RedisUpdate"
+     ]
+    },
+    {
+     "latency_index": 25,
+     "node": "compose-post-redis",
+     "rows": [
+      27
+     ],
+     "spans": [
+      "compose-post-service_RedisHashSet"
+     ]
+    },
+    {
+     "latency_index": 26,
+     "node": "compose-post-redis",
+     "rows": [
+      28
+     ],
+     "spans": [
+      "compose-post-service_RedisHashSet"
+     ]
+    },
+    {
+     "latency_index": 27,
+     "node": "social-graph-redis",
+     "rows": [
+      29
+     ],
+     "spans": [
+      "social-graph-service_RedisGet"
+     ]
+    },
+    {
+     "latency_index": 28,
+     "node": "social-graph-redis",
+     "rows": [
+      30
+     ],
+     "spans": [
+      "social-graph-service_RedisInsert"
+     ]
+    },
+    {
+     "latency_index": 29,
+     "node": "social-graph-mongodb",
+     "rows": [
+      31
+     ],
+     "spans": [
+      "social-graph-service_MongoFindUser"
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "parent": 0,
+     "child": 1
+    },
+    {
+     "parent": 0,
+     "child": 2
+    },
+    {
+     "parent": 0,
+     "child": 3
+    },
+    {
+     "parent": 0,
+     "child": 4
+    },
+    {
+     "parent": 1,
+     "child": 5
+    },
+    {
+     "parent": 2,
+     "child": 6
+    },
+    {
+     "parent": 2,
+     "child": 7
+    },
+    {
+     "parent": 2,
+     "child": 8
+    },
+    {
+     "parent": 3,
+     "child": 9
+    },
+    {
+     "parent": 4,
+     "child": 10
+    },
+    {
+     "parent": 5,
+     "child": 11
+    },
+    {
+     "parent": 6,
+     "child": 12
+    },
+    {
+     "parent": 6,
+     "child": 13
+    },
+    {
+     "parent": 6,
+     "child": 14
+    },
+    {
+     "parent": 6,
+     "child": 15
+    },
+    {
+     "parent": 7,
+     "child": 16
+    },
+    {
+     "parent": 8,
+     "child": 17
+    },
+    {
+     "parent": 9,
+     "child": 18
+    },
+    {
+     "parent": 10,
+     "child": 19
+    },
+    {
+     "parent": 13,
+     "child": 20
+    },
+    {
+     "parent": 14,
+     "child": 21
+    },
+    {
+     "parent": 14,
+     "child": 22
+    },
+    {
+     "parent": 15,
+     "child": 23
+    },
+    {
+     "parent": 15,
+     "child": 24
+    },
+    {
+     "parent": 16,
+     "child": 25
+    },
+    {
+     "parent": 17,
+     "child": 26
+    },
+    {
+     "parent": 23,
+     "child": 27
+    },
+    {
+     "parent": 23,
+     "child": 28
+    },
+    {
+     "parent": 23,
+     "child": 29
+    }
+   ],
+   "row_mapping": [
+    {
+     "row": 3,
+     "latency_index": 1,
+     "span": "media-service_UploadMedia",
+     "node": "media-service",
+     "note": null,
+     "parent_latency_index": 0,
+     "depth": 1,
+     "evidence": {
+      "kind": "nginx entry",
+      "method": "UploadMedia",
+      "site": "socialNetwork/nginx-web-server/lua-scripts/wrk2-api/post/compose.lua:71"
+     },
+     "candidate_parents": [
+      0
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 4,
+     "latency_index": 2,
+     "span": "text-service_UploadText",
+     "node": "text-service",
+     "note": null,
+     "parent_latency_index": 0,
+     "depth": 1,
+     "evidence": {
+      "kind": "nginx entry",
+      "method": "UploadText",
+      "site": "socialNetwork/nginx-web-server/lua-scripts/wrk2-api/post/compose.lua:32"
+     },
+     "candidate_parents": [
+      0
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 5,
+     "latency_index": 3,
+     "span": "unique-id-service_UploadUniqueId",
+     "node": "unique-id-service",
+     "note": null,
+     "parent_latency_index": 0,
+     "depth": 1,
+     "evidence": {
+      "kind": "nginx entry",
+      "method": "UploadUniqueId",
+      "site": "socialNetwork/nginx-web-server/lua-scripts/wrk2-api/post/compose.lua:50"
+     },
+     "candidate_parents": [
+      0
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 6,
+     "latency_index": 4,
+     "span": "user-service_UploadUserWithUserId",
+     "node": "user-service",
+     "note": null,
+     "parent_latency_index": 0,
+     "depth": 1,
+     "evidence": {
+      "kind": "nginx entry, METHOD NAME MISMATCH",
+      "method": "UploadCreatorWithUserId",
+      "site": "socialNetwork/nginx-web-server/lua-scripts/wrk2-api/post/compose.lua:14"
+     },
+     "candidate_parents": [
+      0
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 7,
+     "latency_index": 5,
+     "span": "compose-post-service_UploadMedia",
+     "node": "compose-post-service",
+     "note": null,
+     "parent_latency_index": 1,
+     "depth": 2,
+     "evidence": {
+      "kind": "thrift call",
+      "method": "UploadMedia",
+      "site": "socialNetwork/src/MediaService/MediaHandler.h:90"
+     },
+     "candidate_parents": [
+      1
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 8,
+     "latency_index": 6,
+     "span": "compose-post-service_UploadText",
+     "node": "compose-post-service",
+     "note": null,
+     "parent_latency_index": 2,
+     "depth": 2,
+     "evidence": {
+      "kind": "thrift call",
+      "method": "UploadText",
+      "site": "socialNetwork/src/TextService/TextHandler.h:164"
+     },
+     "candidate_parents": [
+      2
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 9,
+     "latency_index": 7,
+     "span": "url-shorten-service_UploadUrls",
+     "node": "url-shorten-service",
+     "note": "also calls url-shorten-mongodb, trace missing",
+     "parent_latency_index": 2,
+     "depth": 2,
+     "evidence": {
+      "kind": "thrift call",
+      "method": "UploadUrls",
+      "site": "socialNetwork/src/TextService/TextHandler.h:93"
+     },
+     "candidate_parents": [
+      2
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 10,
+     "latency_index": 8,
+     "span": "user-mention-service_UploadUserMentions",
+     "node": "user-mention-service",
+     "note": "also calls memcached and mongodb",
+     "parent_latency_index": 2,
+     "depth": 2,
+     "evidence": {
+      "kind": "thrift call",
+      "method": "UploadUserMentions",
+      "site": "socialNetwork/src/TextService/TextHandler.h:116"
+     },
+     "candidate_parents": [
+      2
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 11,
+     "latency_index": 9,
+     "span": "compose-post-service_UploadUniqueId",
+     "node": "compose-post-service",
+     "note": null,
+     "parent_latency_index": 3,
+     "depth": 2,
+     "evidence": {
+      "kind": "thrift call",
+      "method": "UploadUniqueId",
+      "site": "socialNetwork/src/UniqueIdService/UniqueIdHandler.h:134"
+     },
+     "candidate_parents": [
+      3
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 12,
+     "latency_index": 10,
+     "span": "compose-post-service_UploadCreator",
+     "node": "compose-post-service",
+     "note": null,
+     "parent_latency_index": 4,
+     "depth": 2,
+     "evidence": {
+      "kind": "thrift call",
+      "method": "UploadCreator",
+      "site": "socialNetwork/src/UserService/UserHandler.h:630"
+     },
+     "candidate_parents": [
+      4
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 13,
+     "latency_index": 11,
+     "span": "compose-post-service_RedisHashSet",
+     "node": "compose-post-redis",
+     "note": null,
+     "parent_latency_index": 5,
+     "depth": 3,
+     "evidence": {
+      "kind": "datastore host key",
+      "site": "socialNetwork/src/ComposePostService/ComposePostService.cpp:32"
+     },
+     "candidate_parents": [
+      5,
+      6,
+      9,
+      10
+     ],
+     "assumptions_used": [
+      "A1",
+      "A2"
+     ]
+    },
+    {
+     "row": 14,
+     "latency_index": 12,
+     "span": "compose-post-service_RedisHashSet",
+     "node": "compose-post-redis",
+     "note": null,
+     "parent_latency_index": 6,
+     "depth": 3,
+     "evidence": {
+      "kind": "datastore host key",
+      "site": "socialNetwork/src/ComposePostService/ComposePostService.cpp:32"
+     },
+     "candidate_parents": [
+      5,
+      6,
+      9,
+      10
+     ],
+     "assumptions_used": [
+      "A1",
+      "A2"
+     ]
+    },
+    {
+     "row": 15,
+     "latency_index": 13,
+     "span": "post-storage-service_StorePost",
+     "node": "post-storage-service",
+     "note": null,
+     "parent_latency_index": 6,
+     "depth": 3,
+     "evidence": {
+      "kind": "thrift call",
+      "method": "StorePost",
+      "site": "socialNetwork/src/ComposePostService/ComposePostHandler.h:602"
+     },
+     "candidate_parents": [
+      5,
+      6,
+      9,
+      10
+     ],
+     "assumptions_used": [
+      "A1",
+      "A2"
+     ]
+    },
+    {
+     "row": 16,
+     "latency_index": 14,
+     "span": "user-timeline-service_WriteUserTimeline",
+     "node": "user-timeline-service",
+     "note": null,
+     "parent_latency_index": 6,
+     "depth": 3,
+     "evidence": {
+      "kind": "thrift call",
+      "method": "WriteUserTimeline",
+      "site": "socialNetwork/src/ComposePostService/ComposePostHandler.h:631"
+     },
+     "candidate_parents": [
+      5,
+      6,
+      9,
+      10
+     ],
+     "assumptions_used": [
+      "A1",
+      "A2"
+     ]
+    },
+    {
+     "row": 17,
+     "latency_index": 15,
+     "span": "write-home-timeline-service_FanoutHomeTimelines",
+     "node": "write-home-timeline-service",
+     "note": null,
+     "parent_latency_index": 6,
+     "depth": 3,
+     "evidence": {
+      "kind": "RabbitMQ publish/consume (asynchronous)",
+      "publish_site": "socialNetwork/src/ComposePostService/ComposePostHandler.h:682",
+      "queue_host_key": "write-home-timeline-rabbitmq"
+     },
+     "candidate_parents": [
+      5,
+      6,
+      9,
+      10
+     ],
+     "assumptions_used": [
+      "A1",
+      "A2"
+     ]
+    },
+    {
+     "row": 18,
+     "latency_index": 16,
+     "span": "compose-post-service_UploadUrls",
+     "node": "compose-post-service",
+     "note": null,
+     "parent_latency_index": 7,
+     "depth": 3,
+     "evidence": {
+      "kind": "thrift call",
+      "method": "UploadUrls",
+      "site": "socialNetwork/src/UrlShortenService/UrlShortenHandler.h:164"
+     },
+     "candidate_parents": [
+      7
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 19,
+     "latency_index": 17,
+     "span": "compose-post-service_UploadUserMentions",
+     "node": "compose-post-service",
+     "note": null,
+     "parent_latency_index": 8,
+     "depth": 3,
+     "evidence": {
+      "kind": "thrift call",
+      "method": "UploadUserMentions",
+      "site": "socialNetwork/src/UserMentionService/UserMentionHandler.h:232"
+     },
+     "candidate_parents": [
+      8
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 20,
+     "latency_index": 18,
+     "span": "compose-post-service_RedisHashSet",
+     "node": "compose-post-redis",
+     "note": null,
+     "parent_latency_index": 9,
+     "depth": 3,
+     "evidence": {
+      "kind": "datastore host key",
+      "site": "socialNetwork/src/ComposePostService/ComposePostService.cpp:32"
+     },
+     "candidate_parents": [
+      5,
+      6,
+      9,
+      10,
+      16,
+      17
+     ],
+     "assumptions_used": [
+      "A1",
+      "A2"
+     ]
+    },
+    {
+     "row": 21,
+     "latency_index": 19,
+     "span": "compose-post-service_RedisHashSet",
+     "node": "compose-post-redis",
+     "note": null,
+     "parent_latency_index": 10,
+     "depth": 3,
+     "evidence": {
+      "kind": "datastore host key",
+      "site": "socialNetwork/src/ComposePostService/ComposePostService.cpp:32"
+     },
+     "candidate_parents": [
+      5,
+      6,
+      9,
+      10,
+      16,
+      17
+     ],
+     "assumptions_used": [
+      "A1",
+      "A2"
+     ]
+    },
+    {
+     "row": 22,
+     "latency_index": 20,
+     "span": "post-storage-service_MongoInsertPost",
+     "node": "post-storage-mongodb",
+     "note": null,
+     "parent_latency_index": 13,
+     "depth": 4,
+     "evidence": {
+      "kind": "datastore host key",
+      "site": "socialNetwork/src/PostStorageSerivce/PostStorageService.cpp:45 (via init_mongodb_client_pool)"
+     },
+     "candidate_parents": [
+      13
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 23,
+     "latency_index": 21,
+     "span": "user-timeline-service_MongoInsert",
+     "node": "user-timeline-mongodb",
+     "note": null,
+     "parent_latency_index": 14,
+     "depth": 4,
+     "evidence": {
+      "kind": "datastore host key",
+      "site": "socialNetwork/src/UserTimelineService/UserTimelineService.cpp:45 (via init_mongodb_client_pool)"
+     },
+     "candidate_parents": [
+      14
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 24,
+     "latency_index": 22,
+     "span": "user-timeline-service_RedisUpdate",
+     "node": "user-timeline-redis",
+     "note": null,
+     "parent_latency_index": 14,
+     "depth": 4,
+     "evidence": {
+      "kind": "datastore host key",
+      "site": "socialNetwork/src/UserTimelineService/UserTimelineService.cpp:39"
+     },
+     "candidate_parents": [
+      14
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 25,
+     "latency_index": 23,
+     "span": "social-graph-service_GetFollowers",
+     "node": "social-graph-service",
+     "note": "calls mongodb and redis",
+     "parent_latency_index": 15,
+     "depth": 4,
+     "evidence": {
+      "kind": "thrift call",
+      "method": "GetFollowers",
+      "site": "socialNetwork/src/WriteHomeTimelineService/WriteHomeTimelineService.cpp:70"
+     },
+     "candidate_parents": [
+      15
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 26,
+     "latency_index": 24,
+     "span": "write-home-timeline-service_RedisUpdate",
+     "node": "home-timeline-redis",
+     "note": null,
+     "parent_latency_index": 15,
+     "depth": 4,
+     "evidence": {
+      "kind": "datastore host key",
+      "site": "socialNetwork/src/WriteHomeTimelineService/WriteHomeTimelineService.cpp:170"
+     },
+     "candidate_parents": [
+      15
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 27,
+     "latency_index": 25,
+     "span": "compose-post-service_RedisHashSet",
+     "node": "compose-post-redis",
+     "note": null,
+     "parent_latency_index": 16,
+     "depth": 4,
+     "evidence": {
+      "kind": "datastore host key",
+      "site": "socialNetwork/src/ComposePostService/ComposePostService.cpp:32"
+     },
+     "candidate_parents": [
+      5,
+      6,
+      9,
+      10,
+      16,
+      17
+     ],
+     "assumptions_used": [
+      "A1",
+      "A2"
+     ]
+    },
+    {
+     "row": 28,
+     "latency_index": 26,
+     "span": "compose-post-service_RedisHashSet",
+     "node": "compose-post-redis",
+     "note": null,
+     "parent_latency_index": 17,
+     "depth": 4,
+     "evidence": {
+      "kind": "datastore host key",
+      "site": "socialNetwork/src/ComposePostService/ComposePostService.cpp:32"
+     },
+     "candidate_parents": [
+      5,
+      6,
+      9,
+      10,
+      16,
+      17
+     ],
+     "assumptions_used": [
+      "A1",
+      "A2"
+     ]
+    },
+    {
+     "row": 29,
+     "latency_index": 27,
+     "span": "social-graph-service_RedisGet",
+     "node": "social-graph-redis",
+     "note": null,
+     "parent_latency_index": 23,
+     "depth": 5,
+     "evidence": {
+      "kind": "datastore host key",
+      "site": "socialNetwork/src/SocialGraphService/SocialGraphService.cpp:34"
+     },
+     "candidate_parents": [
+      23
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 30,
+     "latency_index": 28,
+     "span": "social-graph-service_RedisInsert",
+     "node": "social-graph-redis",
+     "note": null,
+     "parent_latency_index": 23,
+     "depth": 5,
+     "evidence": {
+      "kind": "datastore host key",
+      "site": "socialNetwork/src/SocialGraphService/SocialGraphService.cpp:34"
+     },
+     "candidate_parents": [
+      23
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 31,
+     "latency_index": 29,
+     "span": "social-graph-service_MongoFindUser",
+     "node": "social-graph-mongodb",
+     "note": null,
+     "parent_latency_index": 23,
+     "depth": 5,
+     "evidence": {
+      "kind": "datastore host key",
+      "site": "socialNetwork/src/SocialGraphService/SocialGraphService.cpp:40 (via init_mongodb_client_pool)"
+     },
+     "candidate_parents": [
+      23
+     ],
+     "assumptions_used": []
+    }
+   ],
+   "unmapped_rows": [],
+   "depth_non_decreasing_in_row_order": true,
+   "notes_in_rows": [
+    {
+     "row": 9,
+     "note": "also calls url-shorten-mongodb, trace missing"
+    },
+    {
+     "row": 10,
+     "note": "also calls memcached and mongodb"
+    },
+    {
+     "row": 25,
+     "note": "calls mongodb and redis"
+    }
+   ]
+  },
+  "home": {
+   "n_rows": 9,
+   "merged_root_rows": [
+    0,
+    1,
+    2
+   ],
+   "n_nodes": 7,
+   "nodes": [
+    {
+     "latency_index": 0,
+     "node": "nginx-thrift",
+     "rows": [
+      0,
+      1,
+      2
+     ],
+     "spans": [
+      "nginx-web-server_/wrk2-api/home-timeline/read",
+      "nginx-web-server_/wrk2-api/home-timeline/read",
+      "nginx-web-server_ReadHomeTimeline"
+     ]
+    },
+    {
+     "latency_index": 1,
+     "node": "home-timeline-service",
+     "rows": [
+      3
+     ],
+     "spans": [
+      "home-timeline-service_ReadHomeTimeline"
+     ]
+    },
+    {
+     "latency_index": 2,
+     "node": "home-timeline-redis",
+     "rows": [
+      4
+     ],
+     "spans": [
+      "home-timeline-service_RedisFind"
+     ]
+    },
+    {
+     "latency_index": 3,
+     "node": "post-storage-service",
+     "rows": [
+      5
+     ],
+     "spans": [
+      "post-storage-service_ReadPosts"
+     ]
+    },
+    {
+     "latency_index": 4,
+     "node": "post-storage-memcached",
+     "rows": [
+      6
+     ],
+     "spans": [
+      "post-storage-service_MemcachedMget"
+     ]
+    },
+    {
+     "latency_index": 5,
+     "node": "post-storage-memcached",
+     "rows": [
+      7
+     ],
+     "spans": [
+      "post-storage-service_MmcSetPost"
+     ]
+    },
+    {
+     "latency_index": 6,
+     "node": "post-storage-mongodb",
+     "rows": [
+      8
+     ],
+     "spans": [
+      "post-storage-service_MongoFindPosts"
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "parent": 0,
+     "child": 1
+    },
+    {
+     "parent": 1,
+     "child": 2
+    },
+    {
+     "parent": 1,
+     "child": 3
+    },
+    {
+     "parent": 3,
+     "child": 4
+    },
+    {
+     "parent": 3,
+     "child": 5
+    },
+    {
+     "parent": 3,
+     "child": 6
+    }
+   ],
+   "row_mapping": [
+    {
+     "row": 3,
+     "latency_index": 1,
+     "span": "home-timeline-service_ReadHomeTimeline",
+     "node": "home-timeline-service",
+     "note": null,
+     "parent_latency_index": 0,
+     "depth": 1,
+     "evidence": {
+      "kind": "nginx entry",
+      "method": "ReadHomeTimeline",
+      "site": "socialNetwork/nginx-web-server/lua-scripts/wrk2-api/home-timeline/read.lua:76"
+     },
+     "candidate_parents": [
+      0
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 4,
+     "latency_index": 2,
+     "span": "home-timeline-service_RedisFind",
+     "node": "home-timeline-redis",
+     "note": null,
+     "parent_latency_index": 1,
+     "depth": 2,
+     "evidence": {
+      "kind": "datastore host key",
+      "site": "socialNetwork/src/HomeTimelineService/HomeTimelineService.cpp:37"
+     },
+     "candidate_parents": [
+      1
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 5,
+     "latency_index": 3,
+     "span": "post-storage-service_ReadPosts",
+     "node": "post-storage-service",
+     "note": null,
+     "parent_latency_index": 1,
+     "depth": 2,
+     "evidence": {
+      "kind": "thrift call",
+      "method": "ReadPosts",
+      "site": "socialNetwork/src/HomeTimelineService/HomeTimelineHandler.h:101"
+     },
+     "candidate_parents": [
+      1
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 6,
+     "latency_index": 4,
+     "span": "post-storage-service_MemcachedMget",
+     "node": "post-storage-memcached",
+     "note": null,
+     "parent_latency_index": 3,
+     "depth": 3,
+     "evidence": {
+      "kind": "datastore host key",
+      "site": "socialNetwork/src/PostStorageSerivce/PostStorageService.cpp:44 (via init_memcached_client_pool)"
+     },
+     "candidate_parents": [
+      3
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 7,
+     "latency_index": 5,
+     "span": "post-storage-service_MmcSetPost",
+     "node": "post-storage-memcached",
+     "note": null,
+     "parent_latency_index": 3,
+     "depth": 3,
+     "evidence": {
+      "kind": "datastore host key",
+      "site": "socialNetwork/src/PostStorageSerivce/PostStorageService.cpp:44 (via init_memcached_client_pool)"
+     },
+     "candidate_parents": [
+      3
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 8,
+     "latency_index": 6,
+     "span": "post-storage-service_MongoFindPosts",
+     "node": "post-storage-mongodb",
+     "note": null,
+     "parent_latency_index": 3,
+     "depth": 3,
+     "evidence": {
+      "kind": "datastore host key",
+      "site": "socialNetwork/src/PostStorageSerivce/PostStorageService.cpp:45 (via init_mongodb_client_pool)"
+     },
+     "candidate_parents": [
+      3
+     ],
+     "assumptions_used": []
+    }
+   ],
+   "unmapped_rows": [],
+   "depth_non_decreasing_in_row_order": true,
+   "notes_in_rows": []
+  },
+  "user": {
+   "n_rows": 11,
+   "merged_root_rows": [
+    0,
+    1,
+    2
+   ],
+   "n_nodes": 9,
+   "nodes": [
+    {
+     "latency_index": 0,
+     "node": "nginx-thrift",
+     "rows": [
+      0,
+      1,
+      2
+     ],
+     "spans": [
+      "nginx-web-server_/wrk2-api/user-timeline/read",
+      "nginx-web-server_/wrk2-api/user-timeline/read",
+      "nginx-web-server_ReadUserTimeline"
+     ]
+    },
+    {
+     "latency_index": 1,
+     "node": "user-timeline-service",
+     "rows": [
+      3
+     ],
+     "spans": [
+      "user-timeline-service_ReadUserTimeline"
+     ]
+    },
+    {
+     "latency_index": 2,
+     "node": "post-storage-service",
+     "rows": [
+      4
+     ],
+     "spans": [
+      "post-storage-service_ReadPosts"
+     ]
+    },
+    {
+     "latency_index": 3,
+     "node": "user-timeline-mongodb",
+     "rows": [
+      5
+     ],
+     "spans": [
+      "user-timeline-service_MongoFindUserTimeline"
+     ]
+    },
+    {
+     "latency_index": 4,
+     "node": "user-timeline-redis",
+     "rows": [
+      6
+     ],
+     "spans": [
+      "user-timeline-service_RedisFind"
+     ]
+    },
+    {
+     "latency_index": 5,
+     "node": "user-timeline-redis",
+     "rows": [
+      7
+     ],
+     "spans": [
+      "user-timeline-service_RedisUpdate"
+     ]
+    },
+    {
+     "latency_index": 6,
+     "node": "post-storage-memcached",
+     "rows": [
+      8
+     ],
+     "spans": [
+      "post-storage-service_MemcachedMget"
+     ]
+    },
+    {
+     "latency_index": 7,
+     "node": "post-storage-memcached",
+     "rows": [
+      9
+     ],
+     "spans": [
+      "post-storage-service_MmcSetPost"
+     ]
+    },
+    {
+     "latency_index": 8,
+     "node": "post-storage-mongodb",
+     "rows": [
+      10
+     ],
+     "spans": [
+      "post-storage-service_MongoFindPosts"
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "parent": 0,
+     "child": 1
+    },
+    {
+     "parent": 1,
+     "child": 2
+    },
+    {
+     "parent": 1,
+     "child": 3
+    },
+    {
+     "parent": 1,
+     "child": 4
+    },
+    {
+     "parent": 1,
+     "child": 5
+    },
+    {
+     "parent": 2,
+     "child": 6
+    },
+    {
+     "parent": 2,
+     "child": 7
+    },
+    {
+     "parent": 2,
+     "child": 8
+    }
+   ],
+   "row_mapping": [
+    {
+     "row": 3,
+     "latency_index": 1,
+     "span": "user-timeline-service_ReadUserTimeline",
+     "node": "user-timeline-service",
+     "note": null,
+     "parent_latency_index": 0,
+     "depth": 1,
+     "evidence": {
+      "kind": "nginx entry",
+      "method": "ReadUserTimeline",
+      "site": "socialNetwork/nginx-web-server/lua-scripts/wrk2-api/user-timeline/read.lua:75"
+     },
+     "candidate_parents": [
+      0
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 4,
+     "latency_index": 2,
+     "span": "post-storage-service_ReadPosts",
+     "node": "post-storage-service",
+     "note": null,
+     "parent_latency_index": 1,
+     "depth": 2,
+     "evidence": {
+      "kind": "thrift call",
+      "method": "ReadPosts",
+      "site": "socialNetwork/src/UserTimelineService/UserTimelineHandler.h:300"
+     },
+     "candidate_parents": [
+      1
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 5,
+     "latency_index": 3,
+     "span": "user-timeline-service_MongoFindUserTimeline",
+     "node": "user-timeline-mongodb",
+     "note": null,
+     "parent_latency_index": 1,
+     "depth": 2,
+     "evidence": {
+      "kind": "datastore host key",
+      "site": "socialNetwork/src/UserTimelineService/UserTimelineService.cpp:45 (via init_mongodb_client_pool)"
+     },
+     "candidate_parents": [
+      1
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 6,
+     "latency_index": 4,
+     "span": "user-timeline-service_RedisFind",
+     "node": "user-timeline-redis",
+     "note": null,
+     "parent_latency_index": 1,
+     "depth": 2,
+     "evidence": {
+      "kind": "datastore host key",
+      "site": "socialNetwork/src/UserTimelineService/UserTimelineService.cpp:39"
+     },
+     "candidate_parents": [
+      1
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 7,
+     "latency_index": 5,
+     "span": "user-timeline-service_RedisUpdate",
+     "node": "user-timeline-redis",
+     "note": null,
+     "parent_latency_index": 1,
+     "depth": 2,
+     "evidence": {
+      "kind": "datastore host key",
+      "site": "socialNetwork/src/UserTimelineService/UserTimelineService.cpp:39"
+     },
+     "candidate_parents": [
+      1
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 8,
+     "latency_index": 6,
+     "span": "post-storage-service_MemcachedMget",
+     "node": "post-storage-memcached",
+     "note": null,
+     "parent_latency_index": 2,
+     "depth": 3,
+     "evidence": {
+      "kind": "datastore host key",
+      "site": "socialNetwork/src/PostStorageSerivce/PostStorageService.cpp:44 (via init_memcached_client_pool)"
+     },
+     "candidate_parents": [
+      2
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 9,
+     "latency_index": 7,
+     "span": "post-storage-service_MmcSetPost",
+     "node": "post-storage-memcached",
+     "note": null,
+     "parent_latency_index": 2,
+     "depth": 3,
+     "evidence": {
+      "kind": "datastore host key",
+      "site": "socialNetwork/src/PostStorageSerivce/PostStorageService.cpp:44 (via init_memcached_client_pool)"
+     },
+     "candidate_parents": [
+      2
+     ],
+     "assumptions_used": []
+    },
+    {
+     "row": 10,
+     "latency_index": 8,
+     "span": "post-storage-service_MongoFindPosts",
+     "node": "post-storage-mongodb",
+     "note": null,
+     "parent_latency_index": 2,
+     "depth": 3,
+     "evidence": {
+      "kind": "datastore host key",
+      "site": "socialNetwork/src/PostStorageSerivce/PostStorageService.cpp:45 (via init_mongodb_client_pool)"
+     },
+     "candidate_parents": [
+      2
+     ],
+     "assumptions_used": []
+    }
+   ],
+   "unmapped_rows": [],
+   "depth_non_decreasing_in_row_order": true,
+   "notes_in_rows": []
+  }
+ },
+ "compose_node_count": {
+  "reached": 30,
+  "paper": 28,
+  "explanation": "not found"
+ },
+ "column_check": "latency column indices recorded in docs/p0_schema_inspection.json: compose 0-29, home 0-6, user 0-8 (one file each)"
+}
