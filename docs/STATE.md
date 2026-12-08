@@ -1,14 +1,15 @@
 # STATE
 
 Date: 2026-12-08
-Phase: P0 in progress.
+Phase: P0 closed (STOP RULE outcome of Amendment 3); P1 not started.
 
 Done:
 - Bootstrap: commit 4d17c8c, annotated tag p0-bootstrap (tag object
   b5a20bc163c4d473c80f8f12bd3ab6e52173a12c).
 - CLAUDE.md added: commit 91d6416.
-- P0 Step 1 (source check on the meaning of the latency column): done. Findings are not
-  in the repository yet; they will be written to docs/p0_audit.md at P0 Step 7.
+- P0 Step 1 (source check on the meaning of the latency column): done. What the
+  repository records about it is compiled in docs/p0_audit.md (sources checked: not
+  found; verdict: not established).
 - P0 Step 2 (test plan, docs/PROTOCOL.md): approved by the user 2026-12-03;
   committed in the freeze commit ec6bc96 "p0: freeze protocol v1".
 - Amendment 1: commit f456803f2883eb2ddbba083f178cc502292f71eb, tag object
@@ -33,6 +34,29 @@ Done:
   for inclusive truth and 0.715 for exclusive truth (both must be >= 0.95).
   Results: results/p0_calibration/calibration.json (commit 2c1dce9); facts in
   docs/p0_audit.md.
+- Amendment 3 (dataset-level verdict): commit 304d12c04f88646930eb8e56dc2bd0ce9f518af8,
+  tag object 3e7affe7d8ee7699789fc3abeea4351c198d011a (p0-protocol-v1-amend3), pushed
+  2026-12-08.
+- Recalibration config frozen: commit 707e3628d90a5539cf823f5a7405d7c8aa0376cb; dataset
+  rule: commit c6b1aef.
+- 2026-12-08: One-shot recalibration (200 runs): FAILED. Run-level correct rate
+  inclusive 1.00, exclusive 0.91 (needs >= 0.95); wrong-direction runs 0 and 0.
+  Results: results/p0_calibration/recalibration.json (commit 4de70f2).
+- Step 5 call graphs: docs/p0_graphs.json (commit a84179c); all rows mapped (compose
+  30 nodes, home 7, user 9); Gate 2 passed under assumptions A0-A2.
+- Step 6 RCAEval desk review: docs/p0_rcaeval.md (commit f52f87f); ruled out as primary
+  dataset on documented evidence.
+- Step 4 on real data: not run (STOP RULE outcome).
+- Step 7: docs/p0_audit.md final; commit "p0: close P0 audit", annotated tag p0-audit-v1
+  (SHAs: see "git ls-remote --tags origin"; a tag cannot record its own SHA here).
+
+Tags (tag object -> commit):
+- p0-bootstrap b5a20bc163c4d473c80f8f12bd3ab6e52173a12c -> 4d17c8cafae2a1d56025bf02826ac29424227d16
+- p0-protocol-v1 a45d9da8fab61a4467a3c0750f2a4b6a666549c0 -> ec6bc96ab8877c46b00dacee60406477ee81226e
+- p0-protocol-v1-amend1 e9b6ba8406bcc6ad0f60ed109b4947c729f74e53 -> f456803f2883eb2ddbba083f178cc502292f71eb
+- p0-protocol-v1-amend2 61dc273dc3a6bf1bb9a57d32497a72f61a3636a1 -> 2bbd296b626aab53bbc46aacade79161b9e570a7
+- p0-protocol-v1-amend3 3e7affe7d8ee7699789fc3abeea4351c198d011a -> 304d12c04f88646930eb8e56dc2bd0ce9f518af8
+- p0-audit-v1 -> the "p0: close P0 audit" commit
 
 Protocol status: FROZEN at annotated tag p0-protocol-v1 (commit
 ec6bc96ab8877c46b00dacee60406477ee81226e, tag object
@@ -42,10 +66,16 @@ appended, tagged amendments.
 Open decisions:
 - Licence (undecided).
 - Repository visibility (private for now).
+- P1 design: how to carry both latency semantics (inclusive and exclusive) through the
+  analysis.
+- Whether to contact the dataset authors for the definition of latency_i, and who does it.
+- Whether to treat the asynchronous compose-post -> write-home-timeline edge as a tree
+  edge in P1.
+- RCAEval: only if a sample case shows parent span ids (needs a download > 50 MB).
 
 Risks:
-- Meaning of the latency column (inclusive vs exclusive): not recorded in the repository
-  until docs/p0_audit.md exists.
+- Meaning of the latency column (inclusive vs exclusive): unknown at P0 close
+  (docs/p0_audit.md, Step 4 STOP RULE outcome).
 - Edge direction in <request_type>_ms_rpc_map.csv: unverified; Step 4 is blocked if not shown.
 - Too few units (>= 5 from >= 3 files per node) may make test (b) untestable
   (STOP RULE, PROTOCOL 4.1).
@@ -79,10 +109,27 @@ Risks:
   the primary estimand, written after the failed calibration; it is tested by a
   one-shot 200-run recalibration. If that fails, P0 closes with the STOP RULE outcome.
 
-Inputs for next step:
-- Amendment 3 (dataset-level verdict) appended; to be committed and tagged
-  p0-protocol-v1-amend3 and pushed before the recalibration.
-- Next: freeze experiments/p0_recalibration_config.json (seed family [1, run_index]),
-  implement the dataset-level rule, run the 200-run recalibration once.
-- Then Step 5 row-to-tree mapping; Step 4 on real data only if the recalibration
-  passes; Step 6 RCAEval feasibility; Step 7 close-out.
+- 2026-12-08: Recalibration under Amendment 3 failed (exclusive run-level 0.91); P0
+  closes with the STOP RULE outcome; no further rule or threshold change in P0.
+- 2026-12-08: Step 5 placement of duplicate rows relies on inferred assumptions A1
+  (breadth-first row order) and A2 (one child row per (operation, node) per parent).
+- 2026-12-08: Compose node count 30 vs 28 in the GAMMA paper: unexplained.
+- 2026-12-08: Request-rate column (test (d)): unknown; Step 4 was not run.
+- 2026-12-08: Older commit 0b589e7 carries commit trailers; not rewritten (would need a
+  force push).
+
+Inputs for P1 (exact):
+- Protocol: docs/PROTOCOL.md at tag p0-protocol-v1-amend3; P0 outcome in
+  docs/p0_audit.md at tag p0-audit-v1.
+- Data scope: 556 processed_dataset CSV files (compose 188, home 184, user 184),
+  docs/p0_file_inventory.json; Kaggle dataset
+  gagansomashekar/microservices-bottleneck-detection-dataset (version not recorded).
+- Graphs: docs/p0_graphs.json (latency_i -> node, parent -> child edges per request
+  type; assumptions A0-A2) built from docs/p0_dsb_edges.json and the rpc_map files
+  (SHA-256 in its provenance).
+- Schema facts: docs/p0_schema_inspection.json (compose 213 columns, home 52, user 66
+  in the 8-file sample; per node: latency, start, 4 container metrics, label_RPC).
+- Semantics: unknown; carry inclusive and exclusive readings as alternatives.
+- Audit code: src/audit/ (tests (a)-(d), node and dataset verdict rules), synthetic
+  results in results/p0_calibration/ (calibration.json, runs.json, recalibration.json).
+- RCAEval: ruled out as primary (docs/p0_rcaeval.md).

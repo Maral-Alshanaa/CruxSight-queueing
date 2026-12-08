@@ -1,9 +1,11 @@
 # P0 audit
 
-Status: DRAFT, compiled 2026-12-07 under protocol tag p0-protocol-v1-amend1; the
-synthetic calibration section was added 2026-12-08 under p0-protocol-v1-amend2. This
-file compiles facts already recorded in the repository; it adds no new analysis. Every
-statement cites its source; missing information is marked "not found".
+Status: FINAL, closed 2026-12-08 under protocol tag p0-protocol-v1-amend3 with the
+STOP RULE outcome of Amendment 3 (section "Step 4" below). Earlier sections were
+compiled 2026-12-07 (amend1) and 2026-12-08 (amend2). This file compiles facts recorded
+in the repository; numbers come only from the cited results/ and docs/ files. Missing
+information is marked "not found" or "unknown". Wording is structural correlation only;
+no causal claim is made.
 
 ## Step 1 - latency semantics
 
@@ -76,8 +78,8 @@ class comes from the base file name only (cpu_mem*, cpu_*, mem_*, net_*, else un
 
 ### Schema-inspection sample
 
-Sources: docs/p0_schema_selection.json and docs/p0_schema_inspection.json (both in the
-working tree, not yet committed at the time of this draft).
+Sources: docs/p0_schema_selection.json and docs/p0_schema_inspection.json (commit
+0b589e7).
 
 - Selection (docs/p0_schema_selection.json): pools of CSV files with class cpu_only
   (229), mem_only (120) and net_only (90), compose/home/user pooled; names sorted;
@@ -119,9 +121,8 @@ Step 5 as an open question; no conclusion is drawn here.
 Outcome: the pass criterion is not met. Both pooled correct-verdict rates must be at
 least 0.95; inclusive truth reached 0.860 and exclusive truth 0.715. Per PROTOCOL 8.1,
 real-data access therefore stays limited to listings, names, sizes, column names,
-dtypes and row counts, and no test runs on real data. Steps 4, 5, 6 and 7 were not
-started after this result (stop instruction for a failed calibration, 2026-12-08).
-No threshold was changed.
+dtypes and row counts, and no test runs on real data. No threshold was changed. The
+user then chose option 1 (Amendment 3, next section).
 
 Sources:
 - Result file: results/p0_calibration/calibration.json (commit
@@ -193,15 +194,134 @@ Implementation choices recorded for review (src/audit/):
 - In calibration, test (d) is "yes" exactly when the synthetic rate column is present
   (known by construction, per the config).
 
-## Open items carried forward
+## Amendment 3 - one-shot recalibration of the dataset-level verdict: FAILED
 
-- Edge source: superseded by Amendment 2 (tag p0-protocol-v1-amend2): edges come from
-  DeathStarBench source call sites (docs/p0_dsb_edges.json); the Step 5 row-to-tree
-  mapping has not been done.
-- Synthetic calibration: run 2026-12-08 and FAILED (inclusive 0.860, exclusive 0.715;
-  section above). Real-data access stays limited by docs/PROTOCOL.md section 8.1, and
-  Step 4 cannot run under the frozen protocol.
-- RCAEval feasibility (Step 6): not found. The repository defines no Step 6 and does
-  not mention RCAEval (searched docs/, README.md and CLAUDE.md). docs/PROTOCOL.md
-  section 1.1 defines Steps 1-5 only; "Step 7" appears only in docs/STATE.md, as the
-  step at which this file is to be written.
+Amendment 3 (tag p0-protocol-v1-amend3, commit
+304d12c04f88646930eb8e56dc2bd0ce9f518af8) was written after the failed calibration. It
+makes the primary P0 estimand a single dataset-level verdict pooled over decisive
+per-node verdicts. With k the number of decisive verdicts and s the inclusive share
+among them, the verdict is inclusive if k >= 3 and s >= 0.8, exclusive if k >= 3 and
+s <= 0.2, and inconclusive otherwise. The pass criterion has two parts: a run-level
+correct rate >= 0.95 for each truth type, and at most 1 wrong-direction run per truth
+type. The recalibration ran once.
+
+Sources:
+- Result file: results/p0_calibration/recalibration.json (commit 4de70f2).
+  Provenance: code commit c6b1aef52ed9a72cb30369e1441466c052cfe364, dirty false, UTC
+  2026-12-08T11:27:33Z, protocol tag p0-protocol-v1-amend3, src/audit SHA-256
+  88799230c78682c8b5eea74c0b2c8e419fe95029304afb9b88fd29edfbc8c6bc.
+- Config: experiments/p0_recalibration_config.json, frozen in commit
+  707e3628d90a5539cf823f5a7405d7c8aa0376cb before the run. Generator settings are as in
+  616392f, and the seed family is [1, run_index].
+- Dataset rule: src/audit/verdict.py dataset_verdict, commit c6b1aef, with hand-computed
+  tests in tests/test_audit.py.
+
+Run-level results (recalibration.json, "run_level"; "passed": false):
+
+| quantity | inclusive truth | exclusive truth |
+|---|---:|---:|
+| run-level correct rate (pass needs >= 0.95) | 1.00 (100 of 100) | 0.91 (91 of 100) |
+| run verdicts inclusive / exclusive / inconclusive | 100 / 0 / 0 | 0 / 91 / 9 |
+| wrong-direction runs (pass needs <= 1) | 0 | 0 |
+| k: min / p25 / median / p75 / max | 3 / 5 / 7 / 10 / 14 | 1 / 4 / 6 / 8 / 13 |
+| runs with k < 3 | 0 | 8 |
+| s: min / median / max | 1.0 / 1.0 / 1.0 | 0.0 / 0.0 / 0.25 |
+| runs with s >= 0.8 / s <= 0.2 / in between | 100 / 0 / 0 | 0 / 99 / 1 |
+
+- The 9 inconclusive exclusive-truth runs (results/p0_calibration/recalibration.json,
+  "runs") break down as follows:
+  - Runs 45, 159, 163, 167, 171, 177, 187 and 195 have k < 3 (k = 1 or 2, all decisive
+    verdicts exclusive).
+  - Run 175 has k = 4 and s = 0.25 (1 inclusive, 3 exclusive).
+- The exclusive criterion failed because there were too few decisive per-node verdicts
+  or a single wrong-direction node. No run reached a wrong-direction dataset verdict.
+
+Per-node rates for comparison (exploratory; recalibration.json,
+"per_node_exploratory"):
+- Correct-verdict rate: inclusive 0.846 (n = 895), exclusive 0.718 (n = 866).
+- Test (b) testability: 0.916 (n = 1761).
+- Test (c) exclusive-supporting rate on inclusive-truth node-runs: 108 of 895.
+- Test (c) inclusive-supporting rate on exclusive-truth node-runs: 76 of 866.
+
+## Step 5 - per-request-type call graphs
+
+Source: docs/p0_graphs.json (commit a84179c), built by experiments/p0_step5_graphs.py.
+Inputs:
+- The three meta-data rpc_map files, downloaded again 2026-12-08 to a scratch folder
+  outside the repository and deleted after use. Their SHA-256 values are in the file's
+  provenance.
+- docs/p0_dsb_edges.json (Amendment 2).
+
+| request type | rpc_map rows | rows merged into latency_0 | nodes reached | rows not mapped | latency columns in schema sample |
+|---|---:|---|---:|---:|---|
+| compose | 32 | 0, 1, 2 (nginx-thrift) | 30 | 0 | 0-29 |
+| home | 9 | 0, 1, 2 (nginx-thrift) | 7 | 0 | 0-6 |
+| user | 11 | 0, 1, 2 (nginx-thrift) | 9 | 0 | 0-8 |
+
+The schema-sample column is from docs/p0_schema_inspection.json. Gate 2 passed: every
+row maps to a parent with a code call site, a datastore host key or an nginx entry
+edge. Compose has 30 nodes, against 28 in the GAMMA paper; the explanation is not
+found.
+
+Assumptions:
+- Row 6, user-service_UploadUserWithUserId, maps to the nginx entry
+  UploadCreatorWithUserId. The method name mismatch is recorded in the file and
+  unexplained.
+- The compose-post -> write-home-timeline edge is an asynchronous RabbitMQ
+  publish/consume.
+- A0, the root merge, is documented on the dataset page.
+- A1 (breadth-first row order) and A2 (one child row per (operation, node) per parent)
+  are inferred, not documented. They are needed only to place the 9 duplicate
+  compose-post-redis rows and the post-storage / user-timeline / write-home-timeline
+  children under one of several compose-post-service rows (docs/p0_graphs.json,
+  "assumptions_used"). Under these assumptions, depth never decreases in row order.
+
+## Step 4 - real-data verdict: not run (STOP RULE outcome)
+
+No test ran on real data. The section 8 calibration failed
+(results/p0_calibration/calibration.json), and so did the Amendment 3 recalibration
+(results/p0_calibration/recalibration.json). Under Amendment 3, P0 therefore closes with
+the STOP RULE outcome:
+
+- Latency semantics of latency_i: unknown.
+- P1 carries both semantics (inclusive and exclusive) as alternative hypotheses.
+- Additional measurement: ask the dataset authors for the definition of latency_i.
+
+Under Amendment 3, no further rule or threshold change is made in P0. Real-data access
+stays limited by PROTOCOL section 8.1, and no Step 4 verdict table exists.
+
+## Request-rate column (test (d))
+
+Unknown. The column-name keyword search (test (d)) on real data belongs to Step 4, which
+was not run. No test (d) result is recorded for the 8-file schema sample
+(docs/p0_schema_inspection.json records column names only).
+
+## RCAEval (Step 6)
+
+Ruled out as a P0/P1 primary dataset on the documented evidence (docs/p0_rcaeval.md,
+commit f52f87f):
+- RE1 has metrics only.
+- For RE2 and RE3, no parent span id or call graph was found in the paper, README or
+  Zenodo record.
+- Archives with traces are 190.8 MB to 2.8 GB.
+
+It could become an option only if a sample case confirms parent span ids and
+per-service latency columns. That would be a P1 decision.
+
+## Consequence for P1
+
+P1 cannot assume either latency semantics. Each analysis that depends on how a parent's
+latency_i relates to its children must therefore be run, or bounded, under both the
+inclusive and the exclusive reading, and results must be reported per reading.
+
+The call trees in docs/p0_graphs.json give a node and edge set for each request type.
+Their placement of duplicate rows relies on the inferred assumptions A1/A2, and their
+provenance is source-code-derived, with version identity with the dataset unconfirmed.
+
+The synthetic results show that the dataset-level rule never gave a wrong-direction
+verdict in 200 runs, but it was inconclusive in 9 of 100 exclusive-truth runs, mostly
+when fewer than 3 per-node verdicts were decisive. Any later real-data use of the rule
+would need a new pre-registration.
+
+The cheapest step to resolve the semantics is to ask the dataset authors for the
+definition of latency_i.
