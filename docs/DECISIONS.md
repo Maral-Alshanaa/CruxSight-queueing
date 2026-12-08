@@ -27,3 +27,4 @@
 - 2026-12-08: Step 5 call graphs accepted as P1 input (docs/p0_graphs.json): all rpc_map rows mapped after merging rows 0-2 into latency_0; duplicate-row placement depends on inferred assumptions A1/A2; compose 30 nodes vs paper 28 unexplained.
 - 2026-12-08: RCAEval ruled out as P0/P1 primary dataset on documented evidence (docs/p0_rcaeval.md); reconsider only if a sample case shows parent span ids.
 - 2026-12-08: P0 closed: docs/p0_audit.md final, annotated tag p0-audit-v1.
+- 2026-12-08: Post-P0 provenance fix: PROTOCOL_TAG constant was amend2 during the recalibration (recalibration.json records amend3, set by the runner; calibration.json records amend2); results files unchanged; constant set to amend3 (4c444d5); docs/p0_graphs.json, hand-edited at p0-audit-v1, regenerated from a clean tree (409b8e1); p0-audit-v1 not moved.

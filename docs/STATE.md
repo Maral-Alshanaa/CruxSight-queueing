@@ -133,3 +133,16 @@ Inputs for P1 (exact):
 - Audit code: src/audit/ (tests (a)-(d), node and dataset verdict rules), synthetic
   results in results/p0_calibration/ (calibration.json, runs.json, recalibration.json).
 - RCAEval: ruled out as primary (docs/p0_rcaeval.md).
+
+Post-P0 provenance fix (2026-12-08, after p0-audit-v1; the tag is not moved):
+- PROTOCOL_TAG in src/audit/__init__.py was still "p0-protocol-v1-amend2" when the
+  Amendment 3 recalibration ran. The results files record: recalibration.json
+  protocol_tag "p0-protocol-v1-amend3" (set explicitly by the runner after the
+  provenance call), calibration.json protocol_tag "p0-protocol-v1-amend2" (the current
+  tag when it ran). Both results files are left unchanged.
+- Constant set to "p0-protocol-v1-amend3": commit 4c444d5.
+- docs/p0_graphs.json at p0-audit-v1 carried a hand-set protocol_tag (amend3) and
+  git_dirty true; it was regenerated from the clean commit 4c444d5 in commit 409b8e1.
+  Only git_sha, git_dirty and timestamp_utc changed. The field git_dirty_note in that
+  file still states that the tree was dirty; it is stale text from the script and is
+  superseded by git_dirty false.
