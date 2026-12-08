@@ -1,0 +1,111 @@
+{
+ "name": "p0_synthetic_calibration",
+ "protocol_tag": "p0-protocol-v1-amend2",
+ "purpose": "Synthetic calibration of P0 tests (a)-(c) and the section 7 verdict rule (PROTOCOL section 8). All generator parameters are fixed here before the 200-run calibration is executed.",
+ "audit": {
+  "G_s": 60.0,
+  "bootstrap_B": 2000,
+  "bootstrap_seed": 0,
+  "ci_level": 0.95
+ },
+ "design": {
+  "truth_types": ["inclusive", "exclusive"],
+  "one_truth_type_per_run": true,
+  "grid": {
+   "lambda": [0.0, 0.15, 0.3, 0.45, 0.6],
+   "cv": [0.1, 0.2, 0.35, 0.5],
+   "reps": 5
+  },
+  "runs_per_truth_type": 100,
+  "n_runs": 200,
+  "order": "interleaved: run_index 2*k is inclusive and 2*k+1 is exclusive, k = 0..99; k enumerates the grid with lambda outermost, then cv, then rep innermost; cell_index = lambda_index * 4 + cv_index",
+  "seed_scheme": "numpy.random.default_rng([0, run_index]) for main runs"
+ },
+ "graph": {
+  "n_nodes": [7, 30],
+  "max_depth": 4,
+  "max_fanout": 6,
+  "min_non_leaf": 4,
+  "construction": "random tree: n_nodes ~ uniform integer in [7, 30]; node 0 is the root (depth 0); each node i = 1..n-1 is attached to a parent drawn uniformly among existing nodes with depth < max_depth and fan-out < max_fanout; the graph is redrawn until it has >= min_non_leaf non-leaf nodes",
+  "max_redraws": 10000
+ },
+ "own_time": {
+  "distribution": "lognormal",
+  "mu_log": 0.0,
+  "sigma_log": 0.7,
+  "scale": 10.0,
+  "independent_of_position": true,
+  "definition": "E_n = scale * exp(N(mu_log, sigma_log^2)), drawn once per node per run"
+ },
+ "multiplier": {
+  "form": "X_n(t) = E_n * max(floor, 1 + S(t) + e_n(t))",
+  "shared_load": "S(t): stationary AR(1) per file, shared by all nodes, coefficient ar1_coef, marginal variance lambda * cv^2",
+  "ar1_coef": 0.9,
+  "noise": "e_n(t): iid normal per node per window, variance (1 - lambda) * cv^2",
+  "lambda_meaning": "shared-load share of the multiplier variance",
+  "floor": 0.05,
+  "floor_note": "applied only to keep times positive; the floored fraction is recorded per run"
+ },
+ "composition": {
+  "exclusive_truth": "L_n = X_n for every node",
+  "inclusive_truth": "L_n = X_n + C_n for non-leaf n, L_n = X_n for leaves",
+  "modes": ["serial", "parallel"],
+  "p_serial": 0.5,
+  "mode_assignment": "drawn once per non-leaf node per run, in both truth types (used by the inclusive generator and by the breakdowns)",
+  "serial": "C_n(t) = sum over children c of v_c(t) * L_c(t), v_c(t) = 1 + Bernoulli(serial_repeat_visit_prob)",
+  "serial_repeat_visit_prob": 0.2,
+  "parallel": "C_n(t) = max over children c of L_c(t)"
+ },
+ "inclusive_floor": {
+  "children_contribution_min_ratio": 0.3,
+  "definition": "expected children contribution / E_n, with expected inclusive time I_n = E_n + Cbar_n, Cbar_n = 1.2 * sum_c I_c (serial) or max_c I_c (parallel)",
+  "method": "all E_n are redrawn until every non-leaf node meets the ratio; the same E_n procedure is used in both truth types",
+  "max_redraws": 100000
+ },
+ "files": {
+  "per_run": [40, 120],
+  "windows_per_file": [120, 300],
+  "window_s": 5.0,
+  "window_s_note": "synthetic assumption"
+ },
+ "faults": {
+  "events_per_file": [1, 3],
+  "event_windows": [6, 20],
+  "phi": [2.0, 5.0],
+  "faulted_node": "uniform over all nodes, independently per event",
+  "effect": "own-time multiplier of the faulted node is multiplied by phi during the event",
+  "tail_windows": 6,
+  "tail": "after the event, the factor is 1 + (phi - 1) * 0.5^k for k = 1..tail_windows (30 s < G); no label during the tail",
+  "label": "bottleneck label on the faulted node only, during the event windows only",
+  "non_overlap": "event plus tail intervals do not overlap and are separated by at least one window",
+  "placement": "event starts drawn uniformly; a placement that overlaps is redrawn",
+  "min_normal_fraction_after_guard": 0.4,
+  "reject_file": "a file with fewer normal windows after the guard is redrawn",
+  "max_redraws": 10000
+ },
+ "rate_column": {
+  "present_rule": "(cell_index + rep) % 2 == 0",
+  "name": "request_rate",
+  "form": "R(t) = base_rate * (1 + S(t) + e_R(t)), e_R iid normal with variance (1 - lambda) * cv^2",
+  "base_rate": 100.0,
+  "test_d_in_calibration": "the synthetic rate column is known by construction; test (d) verdict 'yes' when present, 'no' when absent"
+ },
+ "pass_criterion": "PROTOCOL section 8: correct-verdict rate pooled over (non-leaf node x run), separately for inclusive and exclusive truth, both >= 0.95; leaves excluded; inconclusive counts as not correct",
+ "breakdowns_exploratory": {
+  "by": ["lambda", "cv", "rate_present", "composition_mode", "children_contribution_ratio", "parent_children_time_ratio"],
+  "children_contribution_ratio_bins": [0.0, 0.3, 0.5, 1.0, 2.0, 5.0, "inf"],
+  "parent_children_time_ratio": "E_n / sum over children c of E_c",
+  "parent_children_time_ratio_bins": [0.0, 0.25, 0.5, 1.0, 2.0, 4.0, "inf"]
+ },
+ "sensitivities_exploratory": {
+  "outside_pass_criterion": true,
+  "design": "for each sensitivity: both truth types, the lambda x cv grid, 1 rep per cell (40 runs); rep = 0 for the rate rule; interleaved as in the main design",
+  "seed_scheme": "numpy.random.default_rng([1, sensitivity_index, run_index])",
+  "list": [
+   {"name": "floor_0.1", "inclusive_floor.children_contribution_min_ratio": 0.1},
+   {"name": "floor_0.5", "inclusive_floor.children_contribution_min_ratio": 0.5},
+   {"name": "sigma_0.4", "own_time.sigma_log": 0.4},
+   {"name": "sigma_1.0", "own_time.sigma_log": 1.0}
+  ]
+ }
+}
