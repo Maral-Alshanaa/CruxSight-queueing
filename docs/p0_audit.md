@@ -1,7 +1,8 @@
 # P0 audit
 
-Status: DRAFT, compiled 2026-12-07 under protocol tag p0-protocol-v1-amend1. This file
-compiles facts already recorded in the repository; it adds no new analysis. Every
+Status: DRAFT, compiled 2026-12-07 under protocol tag p0-protocol-v1-amend1; the
+synthetic calibration section was added 2026-12-08 under p0-protocol-v1-amend2. This
+file compiles facts already recorded in the repository; it adds no new analysis. Every
 statement cites its source; missing information is marked "not found".
 
 ## Step 1 - latency semantics
@@ -113,15 +114,93 @@ compose file 213 (docs/p0_schema_inspection.json). Whether column counts or colu
 are constant within a directory across all 556 files is unknown. This is carried to
 Step 5 as an open question; no conclusion is drawn here.
 
+## Step 3 - synthetic calibration (PROTOCOL section 8): FAILED
+
+Outcome: the pass criterion is not met. Both pooled correct-verdict rates must be at
+least 0.95; inclusive truth reached 0.860 and exclusive truth 0.715. Per PROTOCOL 8.1,
+real-data access therefore stays limited to listings, names, sizes, column names,
+dtypes and row counts, and no test runs on real data. Steps 4, 5, 6 and 7 were not
+started after this result (stop instruction for a failed calibration, 2026-12-08).
+No threshold was changed.
+
+Sources:
+- Result file: results/p0_calibration/calibration.json (commit
+  2c1dce9; per-run records in results/p0_calibration/runs.json). Provenance in the
+  file: code commit 860eec0558b7f917739d7ab169addaf30bf49fdc, dirty false, UTC
+  2026-12-08T10:53:20Z, protocol tag p0-protocol-v1-amend2, src/audit SHA-256
+  81739870cdaa3d3ef09dd4c0636d434d9d3e83fb09e55bc4fc6efee840ec2275.
+- Generator config: experiments/p0_calibration_config.json, frozen in commit
+  616392f4220c22e3b7a162c7b0a5cea86b5f4122 before the run (the runner checks that the
+  config is unchanged from that commit).
+- Code: src/audit/ (tests (a)-(d), verdict rule; commit 8d183d5), src/audit/synth.py and
+  experiments/run_p0_calibration.py (commit 860eec0).
+
+Design (from the config): 200 runs, one truth type per run, 100 per truth type, a
+factorial grid lambda {0, 0.15, 0.3, 0.45, 0.6} x cv {0.1, 0.2, 0.35, 0.5} x 5 reps;
+random trees of 7-30 nodes (depth <= 4, fan-out <= 6, >= 4 non-leaf); 40-120 files per
+run; 120-300 windows per file at 5 s (synthetic assumption); 1-3 single-node fault
+events per file; rate column present in half of the runs; inclusive floor 0.3.
+Audit settings G = 60 s, B = 2000, seed 0. Totals: 200 runs, 16449 files, 1781
+non-leaf node-runs (906 inclusive, 875 exclusive).
+
+Main results (calibration.json, "main"):
+
+| quantity | inclusive truth | exclusive truth |
+|---|---:|---:|
+| correct-verdict rate (pass needs >= 0.95) | 0.860 (n = 906) | 0.715 (n = 875) |
+| verdicts inclusive / exclusive / inconclusive | 779 / 0 / 127 | 1 / 626 / 248 |
+| test (a) correct-supporting rate | 1.000 | 0.672 |
+| test (b) correct-supporting rate | 0.753 | 0.914 |
+| test (c) correct-supporting rate | 0.885 | 0.811 |
+| test (b) testability rate | 0.928 | 0.919 |
+
+- Test (c) labels known-exclusive nodes inclusive at rate 0.085 (74 of 875).
+- Test (a) is inclusive-supporting for 189 of 875 exclusive-truth node-runs.
+- Test (c) is exclusive-supporting for 98 of 906 inclusive-truth node-runs; test (b)
+  is exclusive-supporting for 25 and inconclusive for 196 (134 inconclusive, 62
+  insufficient units) of them.
+- Most frequent decision patterns among incorrect node-runs (results/p0_calibration/
+  runs.json): inclusive truth (a, b, c) = (inclusive, inclusive, exclusive) 82 times
+  and (inclusive, exclusive, inclusive) 25 times; exclusive truth (inclusive,
+  exclusive, exclusive) 139 times, (exclusive, exclusive, inclusive) 30 times.
+- STOP-rule checks per run: (b) testable for < 50% of non-leaf nodes in 0 of 200 runs;
+  > 50% of non-leaf verdicts inconclusive in 17 of 200 runs (rate 0.085).
+- Multiplier floor (0.05) applied to at most 3.35% of values in any run (mean 0.79%).
+
+Exploratory breakdowns of the correct-verdict rate (calibration.json,
+"breakdowns_exploratory"; exploratory, outside the pass criterion):
+
+| breakdown | level | inclusive | exclusive |
+|---|---|---:|---:|
+| lambda | 0.0 / 0.15 / 0.3 / 0.45 / 0.6 | 0.785 / 0.849 / 0.904 / 0.902 / 0.869 | 0.818 / 0.775 / 0.712 / 0.650 / 0.618 |
+| cv | 0.1 / 0.2 / 0.35 / 0.5 | 0.657 / 0.911 / 0.950 / 0.924 | 0.655 / 0.638 / 0.732 / 0.847 |
+| rate column | absent / present | 0.868 / 0.851 | 0.654 / 0.772 |
+| composition mode | parallel / serial | 0.966 / 0.760 | 0.722 / 0.709 |
+| children contribution ratio | [0.3,0.5) / [0.5,1) / [1,2) / [2,5) / [5,inf) | 0.667 / 0.859 / 0.885 / 0.907 / 0.840 | 0.035 / 0.423 / 0.791 / 0.806 / 0.848 |
+| parent/children own-time ratio | [0,0.25) / [0.25,0.5) / [0.5,1) / [1,2) / [2,4) / [4,inf) | 0.852 / 0.888 / 0.871 / 0.881 / 0.737 / 0.800 | 0.962 / 0.859 / 0.784 / 0.450 / 0.042 / 0.000 |
+
+Pre-declared sensitivities (exploratory, outside the pass criterion; 40 runs each;
+calibration.json, "sensitivities_exploratory"), correct-verdict rate inclusive /
+exclusive: floor 0.1: 0.826 / 0.673; floor 0.5: 0.886 / 0.667; E_n sigma 0.4: 0.814 /
+0.787; E_n sigma 1.0: 0.851 / 0.690.
+
+Implementation choices recorded for review (src/audit/):
+- z baseline SD uses ddof = 1; fewer than 2 normal windows makes the SD undefined.
+- Test (b) bootstrap resamples the files that contribute at least one usable unit of p.
+- Test (c) regresses on within-file demeaned normal windows without an intercept (the
+  demeaned intercept is zero); the unadjusted reduced model then has R2 = 0.
+- Test (c) treats the case where both decision conditions hold as inconclusive.
+- In calibration, test (d) is "yes" exactly when the synthetic rate column is present
+  (known by construction, per the config).
+
 ## Open items carried forward
 
-- Edge direction: edges for Step 4 come from <request_type>_ms_rpc_map.csv with
-  provenance "dataset-provided, direction unverified"; if direction cannot be shown,
-  Step 4 is blocked (docs/PROTOCOL.md section 2; docs/STATE.md, Risks).
-- Synthetic calibration: generators, frozen thresholds and the 200-run pass criterion
-  (>= 95% correct separately for known-inclusive and known-exclusive truth) are
-  pending; until it passes, real-data access is limited by docs/PROTOCOL.md section 8.1
-  (docs/PROTOCOL.md section 8; docs/STATE.md, "Inputs for next step").
+- Edge source: superseded by Amendment 2 (tag p0-protocol-v1-amend2): edges come from
+  DeathStarBench source call sites (docs/p0_dsb_edges.json); the Step 5 row-to-tree
+  mapping has not been done.
+- Synthetic calibration: run 2026-12-08 and FAILED (inclusive 0.860, exclusive 0.715;
+  section above). Real-data access stays limited by docs/PROTOCOL.md section 8.1, and
+  Step 4 cannot run under the frozen protocol.
 - RCAEval feasibility (Step 6): not found. The repository defines no Step 6 and does
   not mention RCAEval (searched docs/, README.md and CLAUDE.md). docs/PROTOCOL.md
   section 1.1 defines Steps 1-5 only; "Step 7" appears only in docs/STATE.md, as the

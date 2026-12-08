@@ -26,6 +26,13 @@ Done:
   rpc_map node names found; 27 of 30 RPC suffixes in src, the other 3 are nginx
   locations. Edge lists at c3d3b3a and bb2c8c1 are identical apart from line numbers.
   Evidence: docs/p0_dsb_edges.json (regex over source, not a compiler parse).
+- P0 audit code: src/audit/ tests (a)-(d) and the section 7 verdict rule, commit 8d183d5.
+- Synthetic calibration config frozen: commit 616392f4220c22e3b7a162c7b0a5cea86b5f4122;
+  generators and runner: commit 860eec0.
+- 2026-12-08: Synthetic calibration run (200 runs): FAILED. Correct-verdict rate 0.860
+  for inclusive truth and 0.715 for exclusive truth (both must be >= 0.95).
+  Results: results/p0_calibration/calibration.json (commit 2c1dce9); facts in
+  docs/p0_audit.md.
 
 Protocol status: FROZEN at annotated tag p0-protocol-v1 (commit
 ec6bc96ab8877c46b00dacee60406477ee81226e, tag object
@@ -65,14 +72,14 @@ Risks:
   compose-post -> write-home-timeline edge is an asynchronous RabbitMQ publish (P1
   decision). If Step 5 cannot map rpc_map rows onto the graph consistently, Step 4
   stays blocked (STOP RULE).
+- 2026-12-08: Synthetic calibration failed its pass criterion. Under the frozen
+  protocol, real-data access stays limited by PROTOCOL 8.1 and Step 4 cannot run.
 
 Inputs for next step:
-- Amendment 2 is committed and tagged (p0-protocol-v1-amend2, commit 2bbd296, pushed
-  2026-12-08). Step 4 stays blocked under it until calibration passes and the Step 5
-  mapping succeeds.
-- Next input: Step 5 row-to-tree mapping, i.e. map each rpc_map row (compose 32, home 9,
-  user 11 lines) onto a position in the per-request-type graph built from
-  docs/p0_dsb_edges.json.
-- Synthetic calibration (PROTOCOL section 8) is still pending. Generator config is
-  committed before the 200-run calibration. Thresholds are used as frozen at
-  p0-protocol-v1. Until calibration passes, real data access is limited by PROTOCOL 8.1.
+- Decision needed from the user on how P0 proceeds after the failed calibration
+  (inclusive 0.860, exclusive 0.715; docs/p0_audit.md). No threshold was changed and
+  no change is proposed here.
+- Not started after the failure (per the 2026-12-08 instruction): Step 5 row-to-tree
+  mapping, Step 4 on real data, Step 6 RCAEval feasibility, Step 7 close-out.
+- Amendment 2 is committed and tagged (p0-protocol-v1-amend2, commit 2bbd296). Step 4
+  stays blocked until calibration passes and the Step 5 mapping succeeds.
