@@ -18,9 +18,11 @@ Done:
   9235495 (before the amendment commit and tag).
 - Step 3d/3e schema selection and inspection (8 files, no statistics) and the draft
   docs/p0_audit.md: commit 0b589e7.
-- 2026-12-08: Edge source found in DeathStarBench source (Amendment 2, drafted, not yet
-  committed or tagged). The nine rpc_map strings coexist in socialNetwork/src from
-  c3d3b3a (2019-05-14) through 44f7fbc (2021-03-16), reference commit bb2c8c1; all
+- Amendment 2: commit 2bbd296b626aab53bbc46aacade79161b9e570a7, tag object
+  61dc273dc3a6bf1bb9a57d32497a72f61a3636a1 (p0-protocol-v1-amend2), pushed 2026-12-08.
+- 2026-12-08: Edge source found in DeathStarBench source (Amendment 2). The nine
+  rpc_map strings coexist in socialNetwork/src from c3d3b3a (2019-05-14) through
+  44f7fbc (2021-03-16), reference commit bb2c8c1; all
   rpc_map node names found; 27 of 30 RPC suffixes in src, the other 3 are nginx
   locations. Edge lists at c3d3b3a and bb2c8c1 are identical apart from line numbers.
   Evidence: docs/p0_dsb_edges.json (regex over source, not a compiler parse).
@@ -65,7 +67,9 @@ Risks:
   stays blocked (STOP RULE).
 
 Inputs for next step:
-- Amendment 2 needs review, commit and tag before it is relied on.
+- Amendment 2 is committed and tagged (p0-protocol-v1-amend2, commit 2bbd296, pushed
+  2026-12-08). Step 4 stays blocked under it until calibration passes and the Step 5
+  mapping succeeds.
 - Next input: Step 5 row-to-tree mapping, i.e. map each rpc_map row (compose 32, home 9,
   user 11 lines) onto a position in the per-request-type graph built from
   docs/p0_dsb_edges.json.
