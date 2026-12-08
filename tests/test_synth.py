@@ -96,3 +96,21 @@ def test_deterministic():
     b, _, _ = synth.generate_run(spec, cfg)
     assert all(np.array_equal(x.L, y.L) and np.array_equal(x.labels, y.labels)
                for x, y in zip(a, b))
+
+
+def test_recalibration_seed_family():
+    rcfg = synth.load_config(Path(__file__).resolve().parents[1]
+                             / "experiments" / "p0_recalibration_config.json")
+    specs = synth.main_specs(rcfg)
+    assert specs[0].seed == (1, 0) and specs[199].seed == (1, 199)
+    old = synth.main_specs(CFG)
+    assert [(s.truth, s.lam, s.cv, s.rep, s.rate_present) for s in specs] == \
+        [(s.truth, s.lam, s.cv, s.rep, s.rate_present) for s in old]
+    gen_keys = [k for k in CFG if k not in ("name", "purpose", "protocol_tag", "pass_criterion")]
+    for k in gen_keys:
+        if k == "design":
+            a = {x: y for x, y in CFG[k].items() if x != "seed_scheme"}
+            b = {x: y for x, y in rcfg[k].items() if x not in ("seed_scheme", "seed_family")}
+            assert a == b
+        else:
+            assert CFG[k] == rcfg[k], k

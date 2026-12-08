@@ -2,6 +2,7 @@
 
 usage: python experiments/run_p0_calibration.py smoke     (4 runs, assertions and times only)
        python experiments/run_p0_calibration.py full      (200 runs + exploratory sensitivities)
+       python experiments/run_p0_calibration.py recal     (Amendment 3 one-shot recalibration)
 """
 import json
 import os
@@ -19,10 +20,12 @@ import numpy as np  # noqa: E402
 from audit import EXCLUSIVE, INCLUSIVE, INCONCLUSIVE, INSUFFICIENT, UNTESTABLE  # noqa: E402
 from audit import provenance, synth  # noqa: E402
 from audit.p0tests import b_testable  # noqa: E402
-from audit.verdict import run_audit  # noqa: E402
+from audit.verdict import dataset_verdict, run_audit  # noqa: E402
 
 CONFIG = ROOT / "experiments" / "p0_calibration_config.json"
 CONFIG_COMMIT = "616392f4220c22e3b7a162c7b0a5cea86b5f4122"
+RECAL_CONFIG = ROOT / "experiments" / "p0_recalibration_config.json"
+RECAL_CONFIG_COMMIT = "707e3628d90a5539cf823f5a7405d7c8aa0376cb"
 OUT_DIR = ROOT / "results" / "p0_calibration"
 DECISIONS = {INCLUSIVE, EXCLUSIVE, INCONCLUSIVE, INSUFFICIENT, UNTESTABLE}
 
@@ -50,6 +53,7 @@ def run_one(job):
             "cv": spec.cv, "rep": spec.rep, "cell_index": spec.cell_index,
             "rate_present": spec.rate_present, "seed": list(spec.seed), **m,
             "stop_rule_checks": r["stop_rule_checks"], "nodes": nodes,
+            "dataset": dataset_verdict([nd["verdict"] for nd in nodes]),
             "generate_s": round(t1 - t0, 3), "audit_s": round(t2 - t1, 3)}
 
 
@@ -106,14 +110,95 @@ def summarize(runs, cfg):
     return out
 
 
-def check_config_frozen():
-    diff = subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", CONFIG_COMMIT, "--",
-                           str(CONFIG.relative_to(ROOT))])
+def check_config_frozen(path=CONFIG, commit=CONFIG_COMMIT):
+    diff = subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", commit, "--",
+                           str(path.relative_to(ROOT))])
     if diff.returncode != 0:
         raise SystemExit("config differs from the frozen config commit")
 
 
+def run_level_summary(runs):
+    out = {"run_level_correct_rate": {}, "wrong_direction_runs": {}, "run_verdict_counts": {},
+           "k_distribution": {}, "s_distribution": {}}
+    for truth in ("inclusive", "exclusive"):
+        rs = [r for r in runs if r["truth"] == truth]
+        other = "exclusive" if truth == "inclusive" else "inclusive"
+        v = [r["dataset"]["verdict"] for r in rs]
+        out["run_level_correct_rate"][truth] = _rate([x == truth for x in v])
+        out["wrong_direction_runs"][truth] = sum(x == other for x in v)
+        out["run_verdict_counts"][truth] = {x: v.count(x)
+                                            for x in ("inclusive", "exclusive", "inconclusive")}
+        ks = [r["dataset"]["k"] for r in rs]
+        ss = [r["dataset"]["s"] for r in rs if r["dataset"]["s"] is not None]
+        out["k_distribution"][truth] = {
+            "min": min(ks), "p25": float(np.percentile(ks, 25)), "median": float(np.median(ks)),
+            "p75": float(np.percentile(ks, 75)), "max": max(ks),
+            "runs_with_k_below_3": sum(k < 3 for k in ks),
+            "counts": {str(k): ks.count(k) for k in sorted(set(ks))}}
+        edges = [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+        bins = {"s <= 0.2": 0, "0.2 < s < 0.4": 0, "0.4 <= s < 0.6": 0, "0.6 <= s < 0.8": 0,
+                "s >= 0.8": 0}
+        for s in ss:
+            if s <= 0.2:
+                bins["s <= 0.2"] += 1
+            elif s < 0.4:
+                bins["0.2 < s < 0.4"] += 1
+            elif s < 0.6:
+                bins["0.4 <= s < 0.6"] += 1
+            elif s < 0.8:
+                bins["0.6 <= s < 0.8"] += 1
+            else:
+                bins["s >= 0.8"] += 1
+        out["s_distribution"][truth] = {
+            "n_runs_with_k_positive": len(ss), "min": min(ss) if ss else None,
+            "median": float(np.median(ss)) if ss else None, "max": max(ss) if ss else None,
+            "bins": bins, "bin_edges_note": str(edges)}
+    return out
+
+
+def recal():
+    check_config_frozen(RECAL_CONFIG, RECAL_CONFIG_COMMIT)
+    cfg = synth.load_config(RECAL_CONFIG)
+    jobs = [(cfg, s, "recal") for s in synth.main_specs(cfg)]
+    t0 = time.perf_counter()
+    workers = max(1, (os.cpu_count() or 2) - 1)
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        runs = list(ex.map(run_one, jobs, chunksize=1))
+    wall = time.perf_counter() - t0
+    rl = run_level_summary(runs)
+    inc = rl["run_level_correct_rate"]["inclusive"]["rate"]
+    exc = rl["run_level_correct_rate"]["exclusive"]["rate"]
+    passed = bool(inc >= 0.95 and exc >= 0.95 and rl["wrong_direction_runs"]["inclusive"] <= 1
+                  and rl["wrong_direction_runs"]["exclusive"] <= 1)
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    result = {
+        "provenance": provenance.provenance(
+            cfg, "numpy default_rng([1, run_index]); bootstrap seed 0",
+            {"type": "synthetic", "config_path": "experiments/p0_recalibration_config.json",
+             "config_sha256": provenance.sha256_file(RECAL_CONFIG)},
+            {"config_commit": RECAL_CONFIG_COMMIT,
+             "src_audit_sha256": provenance.sha256_tree(ROOT / "src" / "audit"),
+             "wall_s": round(wall, 1), "workers": workers}),
+        "pass_criterion": cfg["pass_criterion"],
+        "passed": passed,
+        "one_shot": True,
+        "run_level": rl,
+        "per_node_exploratory": {"label": "exploratory, for comparison with the section 8 run",
+                                 **summarize(runs, cfg)},
+        "runs": [{k: r[k] for k in ("run_index", "truth", "lambda", "cv", "rep", "rate_present",
+                                    "n_nodes", "n_non_leaf", "n_files", "dataset")}
+                 for r in runs],
+    }
+    result["provenance"]["protocol_tag"] = "p0-protocol-v1-amend3"
+    with open(OUT_DIR / "recalibration.json", "w", encoding="ascii", newline="\n") as fh:
+        json.dump(result, fh, indent=1)
+        fh.write("\n")
+    print(f"written {OUT_DIR / 'recalibration.json'} wall_s={wall:.1f}")
+
+
 def main(mode):
+    if mode == "recal":
+        return recal()
     check_config_frozen()
     cfg = synth.load_config(CONFIG)
     jobs = []

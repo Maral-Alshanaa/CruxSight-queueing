@@ -39,3 +39,36 @@ def run_audit(files, graph, use_rate, G=G_DEFAULT, B=B_DEFAULT, seed=SEED_DEFAUL
         "verdict_stop_rule": len(inconc) / len(nl) > 0.5,
     }
     return {"nodes": nodes, "stop_rule_checks": checks, "test_a": ra, "test_b": rb, "test_c": rc}
+
+
+# ---------------------------------------------------------------- Amendment 3
+DATASET_MIN_K = 3
+DATASET_INCL_S = "0.8"
+DATASET_EXCL_S = "0.2"
+
+
+def dataset_verdict(node_verdicts, min_k=DATASET_MIN_K, incl_s=DATASET_INCL_S,
+                    excl_s=DATASET_EXCL_S):
+    """Dataset-level verdict (PROTOCOL Amendment 3) from section 7 per-node verdicts.
+
+    node_verdicts: iterable of per-node verdicts of non-leaf nodes ("inclusive",
+    "exclusive", "inconclusive"). Comparisons use exact fractions, so s = 0.8 and
+    s = 0.2 are on the decisive side.
+    """
+    from fractions import Fraction
+    vs = list(node_verdicts)
+    bad = [v for v in vs if v not in ("inclusive", "exclusive", "inconclusive")]
+    if bad:
+        raise ValueError(f"unexpected node verdicts {sorted(set(bad))}")
+    n_inc = sum(v == "inclusive" for v in vs)
+    n_exc = sum(v == "exclusive" for v in vs)
+    k = n_inc + n_exc
+    s = Fraction(n_inc, k) if k else None
+    if k >= min_k and s >= Fraction(incl_s):
+        verdict = "inclusive"
+    elif k >= min_k and s <= Fraction(excl_s):
+        verdict = "exclusive"
+    else:
+        verdict = "inconclusive"
+    return {"k": k, "n_inclusive": n_inc, "n_exclusive": n_exc,
+            "s": None if s is None else float(s), "verdict": verdict}

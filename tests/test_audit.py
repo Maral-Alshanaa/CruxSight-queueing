@@ -239,3 +239,27 @@ def test_run_audit_end_to_end():
     assert r["nodes"]["x"]["verdict"] == LEAF
     assert set(r["nodes"]["p"]) == {"a", "b", "c", "verdict"}
     assert r["stop_rule_checks"]["n_non_leaf"] == 1
+
+
+# ------------------------------------------------------------------ Amendment 3
+def test_dataset_verdict_rule():
+    from audit.verdict import dataset_verdict
+    # k < 3: two decisive nodes, both inclusive -> inconclusive
+    r = dataset_verdict(["inclusive", "inclusive", "inconclusive"])
+    assert (r["k"], r["verdict"]) == (2, "inconclusive")
+    # s exactly 0.8 (4 of 5) -> inclusive
+    r = dataset_verdict(["inclusive"] * 4 + ["exclusive"] + ["inconclusive"] * 3)
+    assert r["k"] == 5 and r["s"] == pytest.approx(0.8) and r["verdict"] == "inclusive"
+    # s exactly 0.2 (1 of 5) -> exclusive
+    r = dataset_verdict(["inclusive"] + ["exclusive"] * 4)
+    assert r["s"] == pytest.approx(0.2) and r["verdict"] == "exclusive"
+    # mixed, s = 0.6 -> inconclusive
+    r = dataset_verdict(["inclusive"] * 3 + ["exclusive"] * 2)
+    assert r["verdict"] == "inconclusive"
+    # s just below 0.8 (7 of 9 = 0.777...) -> inconclusive
+    assert dataset_verdict(["inclusive"] * 7 + ["exclusive"] * 2)["verdict"] == "inconclusive"
+    # no decisive node
+    r = dataset_verdict(["inconclusive"] * 4)
+    assert r["k"] == 0 and r["s"] is None and r["verdict"] == "inconclusive"
+    with pytest.raises(ValueError):
+        dataset_verdict(["not testable (leaf)"])

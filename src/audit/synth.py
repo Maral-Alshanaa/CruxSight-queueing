@@ -52,6 +52,7 @@ def main_specs(cfg):
     nl, nc, nr = len(g["lambda"]), len(g["cv"]), g["reps"]
     per_truth = nl * nc * nr
     assert per_truth == cfg["design"]["runs_per_truth_type"]
+    fam = tuple(cfg["design"].get("seed_family", [0]))
     specs = []
     for run_index in range(2 * per_truth):
         k, truth = divmod(run_index, 2)
@@ -59,7 +60,7 @@ def main_specs(cfg):
         cell, rep = divmod(k, nr)
         li, ci = divmod(cell, nc)
         specs.append(RunSpec(run_index, truth, g["lambda"][li], g["cv"][ci], rep, cell,
-                             (cell + rep) % 2 == 0, (0, run_index)))
+                             (cell + rep) % 2 == 0, fam + (run_index,)))
     assert len(specs) == cfg["design"]["n_runs"]
     return specs
 
